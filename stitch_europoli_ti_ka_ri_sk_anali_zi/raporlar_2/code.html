@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Raporlar - EuroPolitika</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+      line-height: 1;}
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-gray-200/80 dark:border-gray-800/80 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">EuroPolitika</h2>
+</div>
+<nav class="hidden items-center gap-9 md:flex">
+<a class="text-sm font-medium leading-normal text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Ana Sayfa</a>
+<a class="text-sm font-medium leading-normal text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Analizler</a>
+<a class="text-sm font-bold leading-normal text-primary dark:text-primary" href="#">Raporlar</a>
+<a class="text-sm font-medium leading-normal text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Medya</a>
+<a class="text-sm font-medium leading-normal text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Hakkımızda</a>
+</nav>
+<div class="flex items-center">
+<div class="relative flex items-center rounded-full border border-gray-200/80 dark:border-gray-800/80 bg-white dark:bg-background-dark p-1 text-sm">
+<button class="z-10 rounded-full px-3 py-1 font-semibold text-white">TR</button>
+<button class="z-10 rounded-full px-3 py-1 font-medium text-gray-600 dark:text-gray-400">EN</button>
+<div class="absolute inset-0 p-1">
+<div class="h-full w-1/2 rounded-full bg-primary transition-transform duration-300 ease-in-out" style="transform: translateX(0%);"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-6 py-10">
+<div class="mb-10">
+<h1 class="text-[#0d141b] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">
+<span lang="tr">Politik Risk ve SWOT Analiz Raporları</span>
+<span class="hidden" lang="en">Political Risk and SWOT Analysis Reports</span>
+</h1>
+</div>
+<div class="flex flex-col gap-10 lg:flex-row">
+<aside class="flex-shrink-0 lg:w-64">
+<div class="sticky top-24">
+<div class="flex flex-col gap-6 rounded-xl border border-gray-200/80 dark:border-gray-800/80 bg-white dark:bg-background-dark p-4">
+<div class="relative">
+<input class="w-full rounded-lg border-gray-300 bg-background-light px-4 py-2 pl-10 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:placeholder-gray-500" placeholder="Rapor ara..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-sm font-bold text-[#0d141b] dark:text-white px-2">Kategoriler</p>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary text-base">public</span>
+<p class="text-sm font-medium text-primary">Bölgesel Analizler</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800/50" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-base">grid_view</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">SWOT Analizleri</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800/50" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-base">account_balance</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Ekonomi Politik</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800/50" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-base">groups</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Uluslararası İlişkiler</p>
+</a>
+</div>
+<h3 class="text-[#0d141b] dark:text-white text-sm font-bold leading-tight tracking-[-0.015em] px-2 pt-2">Tarih Aralığı</h3>
+<div class="@container px-2">
+<div class="relative flex w-full flex-col items-start justify-between gap-3">
+<div class="flex h-[38px] w-full pt-1.5">
+<div class="flex h-1 w-full rounded-sm bg-gray-200 dark:bg-gray-700 pl-[10%] pr-[20%]">
+<div class="relative">
+<div class="absolute -left-2.5 -top-1.5 flex flex-col items-center gap-2">
+<div class="size-3.5 rounded-full bg-primary ring-2 ring-white dark:ring-background-dark"></div>
+<p class="text-xs font-normal text-gray-500 dark:text-gray-400">01.01.2023</p>
+</div>
+</div>
+<div class="h-1 flex-1 rounded-sm bg-primary"></div>
+<div class="relative">
+<div class="absolute -right-2.5 -top-1.5 flex flex-col items-center gap-2">
+<div class="size-3.5 rounded-full bg-primary ring-2 ring-white dark:ring-background-dark"></div>
+<p class="text-xs font-normal text-gray-500 dark:text-gray-400">31.12.2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-4">
+<button class="w-full rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">Filtreleri Uygula</button>
+<button class="w-full rounded-lg px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800/50">Sıfırla</button>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1">
+<div class="mb-6 flex items-center justify-between">
+<p class="text-sm text-gray-600 dark:text-gray-400">12 rapor bulundu</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="text-sm text-gray-600 dark:text-gray-400" for="sort">Sırala:</label>
+<select class="rounded-lg border-gray-300 bg-white py-1.5 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-background-dark dark:text-gray-300" id="sort">
+<option>En Yeni</option>
+<option>En Eski</option>
+</select>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+<div class="flex flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800/80 dark:bg-background-dark dark:hover:border-gray-700">
+<div class="mb-3 flex items-center justify-between">
+<span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">Bölgesel Analiz</span>
+<p class="text-xs text-gray-500 dark:text-gray-400">
+<span lang="tr">Yayın: 24.10.2023</span>
+<span class="hidden" lang="en">Published: 24.10.2023</span>
+</p>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#0d141b] dark:text-white">
+<span lang="tr">Avrupa Birliği'nin Doğu Genişlemesi ve Güvenlik Dinamikleri</span>
+<span class="hidden" lang="en">The European Union's Eastern Enlargement and Security Dynamics</span>
+</h3>
+<p class="mb-4 flex-grow text-sm text-gray-600 dark:text-gray-400">
+<span lang="tr">Bu rapor, AB'nin doğuya doğru genişlemesinin jeopolitik sonuçlarını ve bölgedeki güvenlik mimarisi üzerindeki etkilerini analiz etmektedir.</span>
+<span class="hidden" lang="en">This report analyzes the geopolitical consequences of the EU's eastward enlargement and its effects on the security architecture in the region.</span>
+</p>
+<div class="mt-auto flex flex-col gap-3 sm:flex-row">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">download</span>
+<span lang="tr">PDF İndir</span><span class="hidden" lang="en">Download PDF</span>
+</button>
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800/50">
+<span class="material-symbols-outlined text-base">visibility</span>
+<span lang="tr">Online Görüntüle</span><span class="hidden" lang="en">View Online</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800/80 dark:bg-background-dark dark:hover:border-gray-700">
+<div class="mb-3 flex items-center justify-between">
+<span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/50 dark:text-green-300">SWOT Analizi</span>
+<p class="text-xs text-gray-500 dark:text-gray-400">
+<span lang="tr">Yayın: 15.09.2023</span>
+<span class="hidden" lang="en">Published: 15.09.2023</span>
+</p>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#0d141b] dark:text-white">
+<span lang="tr">Türkiye'nin Enerji Politikaları: Fırsatlar ve Tehditler</span>
+<span class="hidden" lang="en">Turkey's Energy Policies: Opportunities and Threats</span>
+</h3>
+<p class="mb-4 flex-grow text-sm text-gray-600 dark:text-gray-400">
+<span lang="tr">Türkiye'nin enerji sektöründeki mevcut durumu, güçlü ve zayıf yönleri, karşılaştığı fırsatlar ve tehditler üzerine kapsamlı bir SWOT analizi.</span>
+<span class="hidden" lang="en">A comprehensive SWOT analysis on the current state of Turkey's energy sector, its strengths, weaknesses, opportunities, and threats.</span>
+</p>
+<div class="mt-auto flex flex-col gap-3 sm:flex-row">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">download</span>
+<span lang="tr">PDF İndir</span><span class="hidden" lang="en">Download PDF</span>
+</button>
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800/50">
+<span class="material-symbols-outlined text-base">visibility</span>
+<span lang="tr">Online Görüntüle</span><span class="hidden" lang="en">View Online</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800/80 dark:bg-background-dark dark:hover:border-gray-700">
+<div class="mb-3 flex items-center justify-between">
+<span class="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">Ekonomi Politik</span>
+<p class="text-xs text-gray-500 dark:text-gray-400">
+<span lang="tr">Yayın: 02.08.2023</span>
+<span class="hidden" lang="en">Published: 02.08.2023</span>
+</p>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#0d141b] dark:text-white">
+<span lang="tr">Transatlantik Ticaret Anlaşmalarının Geleceği</span>
+<span class="hidden" lang="en">The Future of Transatlantic Trade Agreements</span>
+</h3>
+<p class="mb-4 flex-grow text-sm text-gray-600 dark:text-gray-400">
+<span lang="tr">ABD ve AB arasındaki ticaret ilişkilerinin politik ekonomisi, mevcut anlaşmalar ve gelecekteki olası senaryolar üzerine bir inceleme.</span>
+<span class="hidden" lang="en">A review of the political economy of trade relations between the US and the EU, existing agreements, and possible future scenarios.</span>
+</p>
+<div class="mt-auto flex flex-col gap-3 sm:flex-row">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">download</span>
+<span lang="tr">PDF İndir</span><span class="hidden" lang="en">Download PDF</span>
+</button>
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800/50">
+<span class="material-symbols-outlined text-base">visibility</span>
+<span lang="tr">Online Görüntüle</span><span class="hidden" lang="en">View Online</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800/80 dark:bg-background-dark dark:hover:border-gray-700">
+<div class="mb-3 flex items-center justify-between">
+<span class="rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300">Uluslararası İlişkiler</span>
+<p class="text-xs text-gray-500 dark:text-gray-400">
+<span lang="tr">Yayın: 19.07.2023</span>
+<span class="hidden" lang="en">Published: 19.07.2023</span>
+</p>
+</div>
+<h3 class="mb-2 text-lg font-bold text-[#0d141b] dark:text-white">
+<span lang="tr">Çin'in "Bir Kuşak, Bir Yol" Girişiminin Avrupa Üzerindeki Etkileri</span>
+<span class="hidden" lang="en">The Effects of China's "Belt and Road" Initiative on Europe</span>
+</h3>
+<p class="mb-4 flex-grow text-sm text-gray-600 dark:text-gray-400">
+<span lang="tr">Çin'in küresel altyapı projesinin Avrupa ülkeleriyle olan ekonomik ve politik ilişkileri nasıl şekillendirdiğini ele alan derinlemesine bir analiz.</span>
+<span class="hidden" lang="en">An in-depth analysis of how China's global infrastructure project is shaping economic and political relations with European countries.</span>
+</p>
+<div class="mt-auto flex flex-col gap-3 sm:flex-row">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">download</span>
+<span lang="tr">PDF İndir</span><span class="hidden" lang="en">Download PDF</span>
+</button>
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800/50">
+<span class="material-symbols-outlined text-base">visibility</span>
+<span lang="tr">Online Görüntüle</span><span class="hidden" lang="en">View Online</span>
+</button>
+</div>
+</div>
+</div>
+<nav aria-label="Pagination" class="mt-10 flex items-center justify-center">
+<a class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+<span class="ml-1">Önceki</span>
+</a>
+<div class="hidden sm:flex items-center mx-4">
+<a aria-current="page" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-medium text-white" href="#">1</a>
+<a class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800/50" href="#">2</a>
+<a class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800/50" href="#">3</a>
+<span class="inline-flex h-8 w-8 items-center justify-center text-sm font-medium text-gray-500 dark:text-gray-400">...</span>
+<a class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800/50" href="#">8</a>
+</div>
+<a class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">
+<span class="mr-1">Sonraki</span>
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

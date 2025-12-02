@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kullanıcı Profil Sayfası</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+    .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-6 md:px-10 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-4 text-gray-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">EuroPolitika</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium leading-normal text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Analizler</a>
+<a class="text-sm font-medium leading-normal text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Raporlar</a>
+<a class="text-sm font-medium leading-normal text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Hakkımızda</a>
+</div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-sm font-bold leading-normal tracking-[0.015em] min-w-0">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpITh2sQ4lnxR8zleHmNjl_WaPlP7H4mnPj8NoN_hNkjuRMfxUD4NER7VXBjIvo-ayVIYXfB0EfnUl8YInoQikQgtAHMee30Jifr5qIM1DOUoH9WaU9xvQqqXV97Nwt_-NjgxahN2u6XsxZq9I_FAV5ZyeS9Nu5a8HUXx7tNWbM4kS2nK2gL_bhUceLaF_F3bbAf24Xn54xFXFF8Uy8fNe_RL98YGLhgQn6cG3es0wq_Bnl3JikGrLqgPRAg6yN3D_ntvgQlSDN219");'></div>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col md:flex-row gap-8">
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="flex h-full flex-col justify-between bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-xl p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDt3XfJgquW4qH7lwTHpseB9xT7bOiHmIbNyur2nwpLCZorTM3QCTc_ZW8WgP62QdQuy25U1A5kuM8gX8BFreU4DDGkwDQC63aVqZQNv0XClVUxLZqftpUBhJvvMsCEw9AF7YXlawdB_DGu6K5Zf7hUFVwmCEW02g_nXc_J9RkDVnKf1gF-NCT1z34YwIHtAyfIUySFryUkHKBp0oYdU0B3lXht-nifMhvcV3Qpq34kafFVxMKOlP0w-AJO97in13eIfFKru87y53zX");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold text-gray-900 dark:text-white">Ali Veli</h1>
+<p class="text-sm font-medium text-primary">Premium Üye</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined fill text-gray-600 dark:text-gray-400 text-xl">person</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Profil Bilgileri</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary text-xl">credit_card</span>
+<p class="text-sm font-medium text-primary">Abonelik Yönetimi</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-xl">bookmark</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Kaydedilen Raporlar</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-xl">shield</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Güvenlik</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 text-xl">notifications</span>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Bildirim Tercihleri</p>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1">
+<div class="flex flex-col gap-8">
+<div class="flex flex-wrap justify-between gap-3 items-center">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em] text-gray-900 dark:text-white">Hesabım</p>
+</div>
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-xl">
+<div class="p-5 border-b border-gray-200 dark:border-gray-700">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">Profil Bilgileri</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Kişisel bilgilerinizi buradan güncelleyebilirsiniz.</p>
+</div>
+<div class="p-5 space-y-6">
+<div class="flex flex-col sm:flex-row gap-6">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-gray-800 dark:text-gray-200">Ad</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-gray-800 focus:border-primary dark:focus:border-primary h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" value="Ali"/>
+</label>
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-gray-800 dark:text-gray-200">Soyad</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-gray-800 focus:border-primary dark:focus:border-primary h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" value="Veli"/>
+</label>
+</div>
+<label class="flex flex-col w-full">
+<p class="text-sm font-medium leading-normal pb-2 text-gray-800 dark:text-gray-200">E-posta Adresi</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-background-light dark:bg-gray-800 focus:border-primary dark:focus:border-primary h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" value="ali.veli@email.com"/>
+</label>
+</div>
+<div class="px-5 py-4 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3 bg-gray-50 dark:bg-gray-800/50 rounded-b-xl">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-medium bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600">İptal</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-medium bg-primary text-white hover:bg-primary/90">Değişiklikleri Kaydet</button>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-xl">
+<div class="p-5 border-b border-gray-200 dark:border-gray-700">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">Abonelik Yönetimi</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Mevcut abonelik planınızı ve fatura geçmişinizi görüntüleyin.</p>
+</div>
+<div class="p-5">
+<div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-base font-semibold text-gray-900 dark:text-white">Kurumsal Paket</p>
+<span class="inline-flex items-center justify-center rounded-full text-xs font-medium px-2.5 py-0.5 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-300">Aktif</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Bir sonraki fatura tarihi: 24.12.2024</p>
+</div>
+<div class="flex items-center gap-3 self-start sm:self-center">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 bg-white dark:bg-background-dark text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800">Paket Yükselt</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20">İptal Et</button>
+</div>
+</div>
+</div>
+<div class="p-5 border-t border-gray-200 dark:border-gray-700">
+<h3 class="text-base font-bold text-gray-900 dark:text-white">Ödeme Geçmişi</h3>
+<div class="mt-4 flow-root">
+<div class="-mx-5 -my-2 overflow-x-auto">
+<div class="inline-block min-w-full py-2 align-middle px-5">
+<table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+<thead>
+<tr>
+<th class="py-3.5 pr-3 text-left text-sm font-semibold text-gray-900 dark:text-white" scope="col">Tarih</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white" scope="col">Açıklama</th>
+<th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white" scope="col">Tutar</th>
+<th class="relative py-3.5 pl-3" scope="col">
+<span class="sr-only">İndir</span>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr>
+<td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900 dark:text-white">24.12.2023</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">Kurumsal Paket - Yıllık</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">₺1,200.00</td>
+<td class="relative whitespace-nowrap py-4 pl-3 text-right text-sm font-medium">
+<a class="text-primary hover:text-primary/80 flex items-center gap-1 justify-end" href="#">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Fatura</span>
+</a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900 dark:text-white">24.11.2023</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">Bireysel Paket - Aylık</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">₺150.00</td>
+<td class="relative whitespace-nowrap py-4 pl-3 text-right text-sm font-medium">
+<a class="text-primary hover:text-primary/80 flex items-center gap-1 justify-end" href="#">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Fatura</span>
+</a>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900 dark:text-white">24.10.2023</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">Bireysel Paket - Aylık</td>
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-400">₺150.00</td>
+<td class="relative whitespace-nowrap py-4 pl-3 text-right text-sm font-medium">
+<a class="text-primary hover:text-primary/80 flex items-center gap-1 justify-end" href="#">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Fatura</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-xl">
+<div class="p-5 border-b border-gray-200 dark:border-gray-700">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">Güvenlik</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Hesap güvenliğinizi sağlamak için şifrenizi düzenli olarak güncelleyin.</p>
+</div>
+<div class="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div>
+<p class="text-base font-semibold text-gray-900 dark:text-white">Şifre</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Son güncelleme 2 ay önce yapıldı.</p>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-medium border border-gray-300 dark:border-gray-600 bg-white dark:bg-background-dark text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800">Şifreyi Değiştir</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

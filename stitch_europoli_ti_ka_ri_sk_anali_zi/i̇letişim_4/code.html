@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İletişim - EuroPolitika</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+            "text-light": "#0d141b",
+            "text-dark": "#f0f2f4",
+            "text-muted-light": "#4c739a",
+            "text-muted-dark": "#94a3b8",
+            "border-light": "#cfdbe7",
+            "border-dark": "#334155",
+            "card-light": "#ffffff",
+            "card-dark": "#1f2937",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-10 w-full bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-sm border-b border-border-light dark:border-border-dark">
+<div class="container mx-auto px-4">
+<div class="flex h-16 items-center justify-between">
+<div class="flex items-center gap-4">
+<svg class="h-6 w-6 text-primary" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">EuroPolitika</h2>
+</div>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-sm font-medium text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">Home</a>
+<a class="text-sm font-medium text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">Analysis</a>
+<a class="text-sm font-medium text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">About Us</a>
+<a class="text-sm font-medium text-primary dark:text-primary" href="#">Contact</a>
+</nav>
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<div class="container mx-auto px-4 py-16 sm:py-24">
+<!-- PageHeading -->
+<div class="mb-16 text-center">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] text-text-light dark:text-text-dark sm:text-5xl">İletişim</h1>
+<p class="mx-auto mt-4 max-w-2xl text-base font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Analiz talepleri, işbirlikleri veya sorularınız için bizimle iletişime geçmekten çekinmeyin.</p>
+</div>
+<div class="grid grid-cols-1 gap-12 lg:grid-cols-5 lg:gap-16">
+<!-- Left Column: Contact Form -->
+<div class="lg:col-span-3">
+<div class="rounded-xl border border-border-light bg-card-light p-6 dark:border-border-dark dark:bg-card-dark sm:p-8">
+<!-- SectionHeader -->
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] mb-6">Bize Mesaj Gönderin</h2>
+<form class="space-y-6">
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<!-- TextField: Ad Soyad -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium leading-normal" for="full-name">Ad Soyad</label>
+<input class="form-input h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-border-light bg-background-light p-3 text-base font-normal leading-normal text-text-light placeholder:text-text-muted-light focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-border-dark dark:bg-background-dark dark:text-text-dark dark:placeholder:text-text-muted-dark dark:focus:border-primary" id="full-name" placeholder="İsminizi girin" type="text" value=""/>
+</div>
+<!-- TextField: E-posta -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium leading-normal" for="email">E-posta Adresi</label>
+<input class="form-input h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-border-light bg-background-light p-3 text-base font-normal leading-normal text-text-light placeholder:text-text-muted-light focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-border-dark dark:bg-background-dark dark:text-text-dark dark:placeholder:text-text-muted-dark dark:focus:border-primary" id="email" placeholder="you@example.com" type="email" value=""/>
+</div>
+</div>
+<!-- TextField: Konu -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium leading-normal" for="subject">Konu</label>
+<input class="form-input h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-border-light bg-background-light p-3 text-base font-normal leading-normal text-text-light placeholder:text-text-muted-light focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-border-dark dark:bg-background-dark dark:text-text-dark dark:placeholder:text-text-muted-dark dark:focus:border-primary" id="subject" placeholder="Talebinizin konusunu belirtin" type="text" value=""/>
+</div>
+<!-- TextArea: Mesajınız -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium leading-normal" for="message">Mesajınız</label>
+<textarea class="form-textarea w-full min-w-0 flex-1 resize-y overflow-hidden rounded-lg border border-border-light bg-background-light p-3 text-base font-normal leading-normal text-text-light placeholder:text-text-muted-light focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-border-dark dark:bg-background-dark dark:text-text-dark dark:placeholder:text-text-muted-dark dark:focus:border-primary" id="message" placeholder="Mesajınızı buraya yazın..." rows="5"></textarea>
+</div>
+<!-- Checkbox -->
+<div class="flex items-start">
+<div class="flex h-6 items-center">
+<input class="h-4 w-4 rounded border-border-light text-primary focus:ring-primary dark:border-border-dark dark:bg-background-dark" id="terms" name="terms" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="text-text-muted-light dark:text-text-muted-dark" for="terms">Gizlilik politikasını ve hizmet şartlarını kabul ediyorum.</label>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto" type="submit">Gönder</button>
+</form>
+</div>
+</div>
+<!-- Right Column: Contact Info -->
+<div class="lg:col-span-2">
+<div class="space-y-8">
+<h3 class="text-xl font-bold leading-tight tracking-[-0.015em]">İletişim Bilgilerimiz</h3>
+<!-- Info Block: Email -->
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">E-posta</h4>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Sorularınız için bize e-posta gönderin.</p>
+<a class="mt-1 block text-sm font-medium text-primary hover:underline" href="mailto:iletisim@europolitika.com">iletisim@europolitika.com</a>
+</div>
+</div>
+<!-- Info Block: Phone -->
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Telefon</h4>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Hafta içi 09:00 - 18:00 arası arayın.</p>
+<a class="mt-1 block text-sm font-medium text-primary hover:underline" href="tel:+902121234567">+90 (212) 123 45 67</a>
+</div>
+</div>
+<!-- Info Block: Office -->
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Ofis</h4>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Merkez ofisimiz ve adres bilgimiz.</p>
+<p class="mt-1 text-sm font-medium text-text-light dark:text-text-dark">Levent, Büyükdere Cd. No:1, 34330 <br/>Beşiktaş/İstanbul, Türkiye</p>
+</div>
+</div>
+<!-- Embedded Map -->
+<div class="overflow-hidden rounded-xl">
+<iframe allowfullscreen="" data-location="Istanbul, Turkey" height="250" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.309087534796!2d29.01168961541818!3d41.0620609792953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab65d3419028d%3A0x2649477033757820!2sLevent%2C%20B%C3%BCy%C3%BCkdere%20Cd.%20No%3A1%2C%2034330%20Be%C5%9Fikta%C5%9F%2F%C4%B0stanbul!5e0!3m2!1sen!2str!4v1678886543210!5m2!1sen!2str" style="border:0;" width="100%"></iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-border-light bg-card-light dark:border-border-dark dark:bg-card-dark">
+<div class="container mx-auto px-4 py-8">
+<div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">© 2024 EuroPolitika. Tüm hakları saklıdır.</p>
+<div class="flex items-center gap-4">
+<a class="text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">Twitter</a>
+<a class="text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary" href="#">LinkedIn</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

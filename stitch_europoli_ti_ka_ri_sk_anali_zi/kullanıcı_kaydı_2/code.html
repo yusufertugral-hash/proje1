@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kullanıcı Kaydı - EuroPolitika</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    :root {
+      --lang: 'tr';
+    }
+    html[lang="en"] {
+        --lang: 'en';
+    }
+    .lang-tr, .lang-en { display: none; }
+    html[lang="tr"] .lang-tr { display: initial; }
+    html[lang="en"] .lang-en { display: initial; }
+    input[data-placeholder-tr], input[data-placeholder-en] {
+        --placeholder-tr: attr(data-placeholder-tr);
+        --placeholder-en: attr(data-placeholder-en);
+    }
+    html[lang="tr"] input[data-placeholder-tr]::placeholder { content: var(--placeholder-tr); }
+    html[lang="en"] input[data-placeholder-en]::placeholder { content: var(--placeholder-en); }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap px-4 sm:px-10 py-3">
+<div class="flex items-center gap-4 text-slate-800 dark:text-slate-200">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-white">EuroPolitika</h2>
+</div>
+<div class="flex flex-1 justify-end">
+<div class="flex items-center gap-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">
+<span class="lang-tr">Zaten bir hesabınız var mı?</span>
+<span class="lang-en">Already have an account?</span>
+</span>
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-50 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors" href="#">
+<span class="truncate">
+<span class="lang-tr">Giriş Yap</span>
+<span class="lang-en">Log In</span>
+</span>
+</a>
+<div class="flex items-center gap-1 border-l border-slate-300 dark:border-slate-700 ml-2 pl-4">
+<button class="lang-tr font-bold text-sm text-slate-800 dark:text-slate-200" onclick="document.documentElement.lang = 'en'">EN</button>
+<button class="lang-en font-bold text-sm text-slate-800 dark:text-slate-200" onclick="document.documentElement.lang = 'tr'">TR</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col items-center flex-1 w-full px-4 py-8 sm:py-16">
+<div class="w-full max-w-lg">
+<div class="flex flex-col gap-3 text-center mb-8">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] text-slate-900 dark:text-white">
+<span class="lang-tr">Hesap Oluşturun</span>
+<span class="lang-en">Create an Account</span>
+</h1>
+<p class="text-base font-normal leading-normal text-slate-600 dark:text-slate-400">
+<span class="lang-tr">EuroPolitika'ya katılarak uluslararası ilişkiler ve politik risk analizlerine erişin.</span>
+<span class="lang-en">Join EuroPolitika to access international relations and political risk analysis.</span>
+</p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row items-end gap-4 w-full">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-slate-700 dark:text-slate-300">
+<span class="lang-tr">İsim</span>
+<span class="lang-en">First Name</span>
+</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" data-placeholder-en="Enter your first name" data-placeholder-tr="İsminizi girin" value=""/>
+</label>
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-slate-700 dark:text-slate-300">
+<span class="lang-tr">Soyisim</span>
+<span class="lang-en">Last Name</span>
+</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" data-placeholder-en="Enter your last name" data-placeholder-tr="Soyisminizi girin" value=""/>
+</label>
+</div>
+<label class="flex flex-col flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-slate-700 dark:text-slate-300">
+<span class="lang-tr">E-posta</span>
+<span class="lang-en">Email</span>
+</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" data-placeholder-en="example@email.com" data-placeholder-tr="ornek@eposta.com" type="email" value=""/>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-slate-700 dark:text-slate-300">
+<span class="lang-tr">Şifre</span>
+<span class="lang-en">Password</span>
+</p>
+<div class="relative flex w-full flex-1 items-stretch">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] pr-12 text-base font-normal leading-normal" data-placeholder-en="Choose a strong password" data-placeholder-tr="Güçlü bir şifre belirleyin" type="password" value=""/>
+<button class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300" data-icon="Eye" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-sm font-medium leading-normal pb-2 text-slate-700 dark:text-slate-300">
+<span class="lang-tr">Şifre Tekrarı</span>
+<span class="lang-en">Confirm Password</span>
+</p>
+<div class="relative flex w-full flex-1 items-stretch">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] pr-12 text-base font-normal leading-normal" data-placeholder-en="Confirm your password" data-placeholder-tr="Şifrenizi tekrar girin" type="password" value=""/>
+<button class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300" data-icon="Eye" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+<div class="flex items-start gap-3 pt-4">
+<input class="form-checkbox mt-1 h-5 w-5 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary/50 bg-background-light dark:bg-background-dark" id="terms" type="checkbox"/>
+<label class="text-sm text-slate-600 dark:text-slate-400" for="terms">
+<span class="lang-tr"><a class="font-medium text-primary hover:underline" href="#">Kullanıcı Sözleşmesini</a> okudum ve kabul ediyorum.</span>
+<span class="lang-en">I have read and agree to the <a class="font-medium text-primary hover:underline" href="#">User Agreement</a>.</span>
+</label>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-4 mt-4 w-full bg-primary text-slate-50 text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">
+<span class="lang-tr">Kayıt Ol</span>
+<span class="lang-en">Sign Up</span>
+</span>
+</button>
+<div class="relative flex items-center justify-center my-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-300 dark:border-slate-700"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="bg-background-light dark:bg-background-dark px-2 text-slate-500 dark:text-slate-400">
+<span class="lang-tr">Veya sosyal medya ile kayıt ol</span>
+<span class="lang-en">Or sign up with</span>
+</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex h-12 w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-lg border border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.9999 12.227C21.9999 11.477 21.9363 10.7497 21.8179 10.045H12.2178V14.1H17.7544C17.5106 15.313 16.8271 16.3493 15.8675 17.034V19.602H19.6418C21.1302 18.238 21.9999 16.277 21.9999 13.886V12.227Z" fill="#4285F4"></path>
+<path d="M12.2178 22C14.9317 22 17.2176 21.114 18.8418 19.602L15.8675 17.034C14.9455 17.651 13.6865 18.034 12.2178 18.034C9.42106 18.034 7.03927 16.145 6.19629 13.727H2.30078V16.386C3.90159 19.709 7.74984 22 12.2178 22Z" fill="#34A853"></path>
+<path d="M6.19625 13.727C5.97223 13.082 5.84082 12.391 5.84082 11.677C5.84082 10.963 5.97223 10.272 6.19625 9.627V6.968H2.30074C1.36551 8.873 0.832031 10.844 0.832031 12.927C0.832031 15.01 1.36551 16.981 2.30074 18.886L6.19625 13.727Z" fill="#FBBC05"></path>
+<path d="M12.2178 5.32C13.6548 5.32 14.9087 5.818 15.8675 6.727L18.9189 3.845C17.2176 2.227 14.9317 1.352 12.2178 1.352C7.74984 1.352 3.90159 3.645 2.30078 6.968L6.19628 9.627C7.03927 7.209 9.42106 5.32 12.2178 5.32Z" fill="#EA4335"></path>
+</svg>
+<span class="truncate text-sm font-medium">
+<span class="lang-tr">Google ile devam et</span>
+<span class="lang-en">Continue with Google</span>
+</span>
+</a>
+<a class="flex h-12 w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-lg border border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.5 2H3.5C2.67 2 2 2.67 2 3.5V20.5C2 21.33 2.67 22 3.5 22H20.5C21.33 22 22 21.33 22 20.5V3.5C22 2.67 21.33 2 20.5 2ZM8 18H5V8H8V18ZM6.5 6.73C5.52 6.73 4.75 5.96 4.75 4.98C4.75 4 5.52 3.23 6.5 3.23C7.48 3.23 8.25 4 8.25 4.98C8.25 5.96 7.48 6.73 6.5 6.73ZM18 18H15V13.37C15 10.96 14.5 9.03 12.31 9.03C10.4 9.03 9.75 10.43 9.75 11.75V18H7.75V8H9.75V9.31C10.25 8.43 11.43 8 13.08 8C16.33 8 18 10.2 18 13V18Z"></path>
+</svg>
+<span class="truncate text-sm font-medium">
+<span class="lang-tr">LinkedIn ile devam et</span>
+<span class="lang-en">Continue with LinkedIn</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<footer class="text-center py-6 border-t border-slate-200 dark:border-slate-800">
+<p class="text-sm text-slate-500 dark:text-slate-400">
+<span class="lang-tr">© 2024 EuroPolitika. Tüm hakları saklıdır.</span>
+<span class="lang-en">© 2024 EuroPolitika. All rights reserved.</span>
+</p>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</body></html>

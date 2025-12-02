@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analizler ve Blog - EuroPolitika</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2530",
+              "text-light": "#0d141b",
+              "text-dark": "#e0e7f0",
+              "subtext-light": "#4c739a",
+              "subtext-dark": "#94a3b8",
+              "border-light": "#e7edf3",
+              "border-dark": "#334155",
+            },
+            fontFamily: {
+              "display": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex w-full max-w-6xl flex-col flex-1 px-4 md:px-8">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-2 py-3">
+<div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">EuroPolitika</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal text-subtext-light dark:text-subtext-dark hover:text-primary dark:hover:text-primary" href="#">Ana Sayfa</a>
+<a class="text-sm font-medium leading-normal text-subtext-light dark:text-subtext-dark hover:text-primary dark:hover:text-primary" href="#">Hakkımızda</a>
+<a class="text-sm font-bold leading-normal text-primary" href="#">Analizler ve Blog</a>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-slate-50 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="truncate">Abone Ol</span>
+</button>
+</div>
+<div class="md:hidden">
+<button class="flex items-center justify-center p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-card-dark">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="mt-8 flex flex-col gap-8">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em] text-text-light dark:text-text-dark">Analizler ve Blog</p>
+<p class="text-base font-normal leading-normal text-subtext-light dark:text-subtext-dark">Güncel politik risk analizleri, uluslararası ilişkiler üzerine makaleler ve blog yazıları.</p>
+</div>
+</div>
+<!-- Öne Çıkan Analiz Card -->
+<div class="p-4">
+<div class="bg-cover bg-center flex flex-col items-stretch justify-end rounded-xl pt-48" data-alt="Abstract gradient from dark to light, representing a crisis" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkTB_GjYXa9Ltm4sUK1gJHMyci_imPQM2vtxrBWvtyB_WXqeoz19uPjC6VPEkj23YTCfKq5zs7Pul1_GHhmRL9gV1xEKUTRP6JrdHH1hl9LNYCBK08AejiEk4c8i8-6o5NYi71pO8lv8K0y7c0qdjxA7RyTvjGH_qgQlhtnEXBkiR4ehT_g6VllCtru4SeZk0QTvp04VAvNU2j_cbx3jrmWohwduhGLQqiBT18Z1fv5r1MlYtvLa0TPHQD003ZRJyzVPBoY0dLC6Ud");'>
+<div class="flex w-full flex-col md:flex-row items-start md:items-end justify-between gap-4 p-6">
+<div class="flex max-w-xl flex-1 flex-col gap-2">
+<p class="text-white tracking-light text-3xl font-bold leading-tight">Öne Çıkan Analiz: Avrupa'da Enerji Krizi ve Politik Etkileri</p>
+<p class="text-slate-200 text-base font-medium leading-normal">Rusya-Ukrayna savaşının ardından Avrupa'nın enerji güvenliği ve gelecekteki politik manevraları üzerine derinlemesine bir bakış.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-slate-50 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 shrink-0">
+<span class="truncate">Devamını Oku</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Search and Filters Section -->
+<div class="flex flex-col md:flex-row gap-4 px-4 py-3 items-center">
+<!-- SearchBar -->
+<div class="w-full md:w-1/2 lg:w-2/3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark focus-within:ring-2 focus-within:ring-primary">
+<div class="text-subtext-light dark:text-subtext-dark flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-text-light dark:text-text-dark focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-subtext-light dark:placeholder:text-subtext-dark px-2 text-base font-normal leading-normal" placeholder="Makalelerde ara..." value=""/>
+</div>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 p-1 overflow-x-auto w-full">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 text-primary px-4">
+<p class="text-sm font-medium leading-normal">Tümü</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark px-4">
+<p class="text-sm font-medium leading-normal">Politik Risk</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark px-4">
+<p class="text-sm font-medium leading-normal">Uluslararası İlişkiler</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark px-4">
+<p class="text-sm font-medium leading-normal">SWOT Analizi</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark px-4">
+<p class="text-sm font-medium leading-normal">Blog</p>
+</button>
+</div>
+</div>
+<!-- Article Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+<!-- Article Card 1 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="Graphs and charts on a screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPOHL9if0WnSBhq5dZ4bieDk5M9jAh3SamjiFuVBPHYzsH1B2sJGCMuvNGserUtg-hhCcoFZpsBP0z4GPHXt00lk74KYSd5Ey0FzNpWu83_YnpAbxt8Noe7kPGtIZiTuPRNGNe0KUP7WDjNkRm-PC0J1sNQjdM73kCt8OvR4QKUciHKrwNrFnDzyZPm9Z-4Y1Tq3XVVMQI3QMVWTyQK03CwVBhRNIsJrfAYcaBX5_2hJsOkthRJ0B4qKNsxrq0FyOYjWIrguiXU2Uv"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">SWOT ANALİZİ</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Yükselen Sağ Popülizm: AB'nin Geleceği Üzerine Bir SWOT Analizi</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">Avrupa'da artan sağ popülist hareketlerin Birlik'in iç dinamikleri ve dış politikası üzerindeki güçlü, zayıf yönleri, fırsatları ve tehditleri.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Dr. Aylin Yılmaz · 12 Mayıs 2024</p>
+</div>
+</div>
+<!-- Article Card 2 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="European Union flags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdBXvAuxLKzA2avzMhlXt2JPAk8tVnotTwXfjPBXO_Hi288nny9783gR-10R1EP5q7W_jTvnAkP3i1oQTSH5dxRxX_HGJ33Hr-FAt_W_eHI4Ea6WACYrGkAQhD8HgO8Ldx4Ub9V--M_ParqXNxuYDnZsj5MKob9siAtVXieV91qmQADz9Pv5iy_3eT3Qs3of4lr3jgwFscEQuBytbXAJzYmGmUwU7qU0hdUYT8tCWcVX7xM9v974M6nvwYbRkW4LicyPOctHIF4OYH"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">POLİTİK RİSK</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Balkanlar'da İstikrarsızlık Riski ve AB'nin Genişleme Politikası</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">Batı Balkanlar'daki etnik ve siyasi gerilimlerin Avrupa için oluşturduğu politik riskler ve AB'nin bölgedeki rolü.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Prof. Dr. Can Ozan · 8 Mayıs 2024</p>
+</div>
+</div>
+<!-- Article Card 3 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="A person writing notes in a diary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3BGd-m1R9X19OvjsSJj8w385IhayuQA-Q917buncRUHRWZzFxV2zv6IK_Ae8IyWJ6pJJdDmOGyzfAZ1u3j8e7PudyGDn1e1Xt3ZsaOojwDUAezbfeoKBqG4PLUKuUWOZXX8ZhEfMYfE04Wssg2js77TmtpSxkyHIKbLI9O-v5qA1TPu2PoYSTU3uzTORIrL8vl_8aqk60LZapaILKLs2SNDa8p6MRRXIM41hXjuhkqYi6IA3Kc29V7wpgO7Ir9lP_fa3Wwl6RRiWv"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">BLOG</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Dijital Çağda Diplomasi: Sosyal Medyanın Dış Politikadaki Rolü</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">Liderlerin ve devletlerin sosyal medyayı nasıl bir diplomasi aracına dönüştürdüğüne dair güncel örnekler ve analizler.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Mehmet Aksoy · 5 Mayıs 2024</p>
+</div>
+</div>
+<!-- Article Card 4 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="Close up of a globe focusing on China and Asia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS48mcPnvurYkpvH-oepfyNPeCHLPVou7kx-ZC5O2a4GoQNb4N2hUd1Z-MoL7zk1oWGu5kGC4BGIFVb2-lm_nhTHeWdT6mIo6LhIERgaC-hRwglavMZvqegxJ1tdpfMZ3UDoHR6BDMyZf_g4r3d_zKUOFy1MuisxxB0Xw3HE8YH-XgD8JQQ7iQG3fHmRJ9gA2d1L90EJiC2BlZ7t5V9n-gsRmbbHG3iygxgj7wbO6pgDxh5drDCK0LOhVsBeCv84uaAdzAsNG0KguA"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">ULUSLARARASI İLİŞKİLER</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Çin'in "Kuşak ve Yol" Girişimi'nin Avrupa Üzerindeki Etkileri</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">Çin'in küresel projesinin Avrupa ekonomisi, siyaseti ve güvenliği için ne anlama geldiği üzerine bir inceleme.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Dr. Elif Güler · 2 Mayıs 2024</p>
+</div>
+</div>
+<!-- Article Card 5 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="Two people having a serious discussion at a table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcMgKO9ZYm3Ipwj7fKDibKBcZId4vPEsy7YKMWAggfurlhcQKATzCVFx13kJLDRwAtrjkBnalwLQ1zkOZ4siEucSLgSHqBJhDWhNWVWb43XQSzVaOra5I-Oy15vuYO7HcST65u1Rw3A1-eG12JPpHt_TxMQf_6OwfMTaFWubuR9RUYwsbT0tau7laaOGMxC_oNM6dPJEq1CD9x27_OM6eihA5l2Y2p6lR9F4Q02kkhW_tSu7AuuA_fRg0gOT_Vz7PbiJcD4HNZixx0"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">POLİTİK RİSK</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Transatlantik İlişkilerde Yeni Dönem: Riskler ve Fırsatlar</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">ABD ve Avrupa arasındaki ilişkilerin geleceği, potansiyel kriz noktaları ve iş birliği alanları üzerine kapsamlı bir analiz.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Prof. Dr. Can Ozan · 28 Nisan 2024</p>
+</div>
+</div>
+<!-- Article Card 6 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark group">
+<img class="h-48 w-full object-cover" data-alt="Solar panels and wind turbines on a green field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOEVEwUbeFZG4mQsvNOoDjN_RpQlPnLLJC-Eq1lSMB-J_GkhmEqgYqoJCgFCYJD4apFQkRBairGcEE1ddAbgWIHUjUD46WPjAJuqnu-v11wUL0sIL9Vm0viHj7Le77Y1ISxpgN6i23X7jWsxazFERzkv285PHWb1q8MWyqkTw3yylnCqD7bJsmWbDz4JBgrTftvFehc_LExclWgJwo78jDSRAdFgKX1dJalZM0cjt040YVA_b9YgrofGkC_BzwcU3hcjbOvz3YfSr0"/>
+<div class="p-5 flex flex-col gap-3 flex-1">
+<p class="text-sm font-semibold text-primary">ANALİZ</p>
+<h3 class="text-lg font-bold text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary transition-colors">Avrupa Yeşil Mutabakatı: Ekonomik ve Siyasi Zorluklar</h3>
+<p class="text-sm text-subtext-light dark:text-subtext-dark flex-1">AB'nin iklim hedeflerine ulaşma yolunda karşılaştığı ekonomik engeller ve üye ülkeler arasındaki siyasi anlaşmazlıklar.</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark mt-2">Dr. Aylin Yılmaz · 25 Nisan 2024</p>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 p-4 mt-8">
+<button class="flex items-center justify-center p-2 rounded-lg size-10 border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark text-subtext-light dark:text-subtext-dark">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-lg size-10 text-sm font-bold bg-primary text-white">1</button>
+<button class="flex items-center justify-center p-2 rounded-lg size-10 text-sm font-bold border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark">2</button>
+<button class="flex items-center justify-center p-2 rounded-lg size-10 text-sm font-bold border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark">3</button>
+<span class="text-subtext-light dark:text-subtext-dark">...</span>
+<button class="flex items-center justify-center p-2 rounded-lg size-10 text-sm font-bold border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark">8</button>
+<button class="flex items-center justify-center p-2 rounded-lg size-10 border border-border-light dark:border-border-dark hover:bg-gray-100 dark:hover:bg-border-dark text-subtext-light dark:text-subtext-dark">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</main>
+<footer class="mt-16 border-t border-border-light dark:border-border-dark py-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4">
+<div class="size-5 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<p class="text-sm text-subtext-light dark:text-subtext-dark">© 2024 EuroPolitika. Tüm hakları saklıdır.</p>
+</div>
+<div class="flex items-center gap-6 text-sm text-subtext-light dark:text-subtext-dark">
+<a class="hover:text-primary" href="#">Gizlilik Politikası</a>
+<a class="hover:text-primary" href="#">Kullanım Şartları</a>
+<a class="hover:text-primary" href="#">İletişim</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</body></html>

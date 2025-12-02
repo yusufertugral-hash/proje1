@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hizmetlerimiz - EuroPolitika</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200" data-lang="tr" id="page-container">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-4 sm:px-10 py-3 fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center gap-4 text-gray-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold tracking-[-0.015em]">EuroPolitika</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-9">
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#"><span lang="tr">Ana Sayfa</span><span class="hidden" lang="en">Home</span></a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#"><span lang="tr">Hakkımızda</span><span class="hidden" lang="en">About Us</span></a>
+<a class="text-sm font-bold text-primary dark:text-primary" href="#"><span lang="tr">Hizmetlerimiz</span><span class="hidden" lang="en">Services</span></a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#"><span lang="tr">Analizler</span><span class="hidden" lang="en">Analysis</span></a>
+<a class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#"><span lang="tr">İletişim</span><span class="hidden" lang="en">Contact</span></a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate"><span lang="tr">Danışmanlık Alın</span><span class="hidden" lang="en">Get Consultancy</span></span>
+</button>
+<div class="relative">
+<button class="flex items-center justify-center size-10 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" id="lang-switcher-btn">
+<span lang="tr">TR</span>
+<span class="hidden" lang="en">EN</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-1 flex-col items-center pt-24 pb-10 sm:pb-16">
+<div class="w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+<section class="w-full py-16 md:py-24 text-center">
+<h1 class="text-4xl font-black tracking-tight sm:text-5xl md:text-6xl text-gray-900 dark:text-white">
+<span lang="tr">Hizmetlerimiz</span>
+<span class="hidden" lang="en">Our Services</span>
+</h1>
+<p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-400">
+<span lang="tr">Karmaşık politik manzaralarda yolunuzu bulmanıza, riskleri yönetmenize ve ortaya çıkan fırsatları yakalamanıza yardımcı olmak için tasarlanmış kapsamlı analiz ve danışmanlık hizmetleri sunuyoruz.</span>
+<span class="hidden" lang="en">We offer comprehensive analysis and consultancy services designed to help you navigate complex political landscapes, manage risks, and seize emerging opportunities.</span>
+</p>
+</section>
+<section class="space-y-16 md:space-y-24">
+<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+<div class="flex flex-col space-y-4">
+<span class="material-symbols-outlined text-primary" style="font-size: 40px;">analytics</span>
+<h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+<span lang="tr">Politik Risk Analizi</span>
+<span class="hidden" lang="en">Political Risk Analysis</span>
+</h2>
+<p class="text-gray-600 dark:text-gray-400">
+<span lang="tr">Yatırımlarınızı ve ticari operasyonlarınızı etkileyebilecek politik ve jeopolitik riskleri proaktif olarak belirlemenize ve yönetmenize olanak tanır. Sunduğumuz derinlemesine analizler, düzenleyici değişikliklerden jeopolitik istikrarsızlıklara kadar geniş bir yelpazedeki potansiyel risklere karşı hazırlıklı olmanızı sağlar.</span>
+<span class="hidden" lang="en">Allows you to proactively identify and manage political and geopolitical risks that could affect your investments and business operations. Our in-depth analyses prepare you for a wide range of potential risks, from regulatory changes to geopolitical instability.</span>
+</p>
+<ul class="space-y-3 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Ülke ve bölge bazında risk değerlendirmeleri.</span>
+<span class="hidden" lang="en">Country and region-specific risk assessments.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Seçim ve politika değişimlerinin olası etkileri.</span>
+<span class="hidden" lang="en">Potential impacts of elections and policy changes.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Risk azaltma stratejileri ve senaryo planlaması.</span>
+<span class="hidden" lang="en">Risk mitigation strategies and scenario planning.</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="relative h-80 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800">
+<img alt="Dünya haritası üzerinde analiz grafikleri" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKmnJ3c0F89Mu2cmfRjkD-lSgi8TbLEW7FEDPuOLrHQF51ARdrKtQqQ713TVy_w93flMe_08O4Cf1_qaUmUrKS_nSO1jy7FSJNQTI2Pu5hxWbZ6fkehKHpDTolmCzI_u5d7gFTXeBNtufjiIPs0TvD08UefrkMqZUAmcVqNObctc3zfJlygi9m-dpBtUyq7H8qC_RnQWUXbdlXSl0CaudRXBbGt2gxwcJDUXhdJSb3Xj5NY7mUop-ObOWOVdXmD34V-hIAl8xDi9YN"/>
+</div>
+</div>
+<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+<div class="flex flex-col space-y-4 md:order-last">
+<span class="material-symbols-outlined text-primary" style="font-size: 40px;">manage_search</span>
+<h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+<span lang="tr">SWOT Analizleri</span>
+<span class="hidden" lang="en">SWOT Analysis</span>
+</h2>
+<p class="text-gray-600 dark:text-gray-400">
+<span lang="tr">Uluslararası ilişkiler ve politika alanında, kurumların veya ülkelerin stratejik konumlarını bütünsel bir yaklaşımla değerlendiriyoruz. Güçlü ve zayıf yönleri, fırsatları ve tehditleri (SWOT) analiz ederek karar vericilere net bir yol haritası sunuyoruz.</span>
+<span class="hidden" lang="en">We evaluate the strategic positions of institutions or countries in the field of international relations and politics with a holistic approach. By analyzing strengths, weaknesses, opportunities, and threats (SWOT), we provide a clear roadmap for decision-makers.</span>
+</p>
+<ul class="space-y-3 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Kapsamlı iç ve dış çevre analizi.</span>
+<span class="hidden" lang="en">Comprehensive internal and external environment analysis.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Stratejik avantajların ve rekabetçi konumlandırmanın belirlenmesi.</span>
+<span class="hidden" lang="en">Identification of strategic advantages and competitive positioning.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Fırsatları en üst düzeye çıkarmak ve tehditleri en aza indirmek için eylem planları.</span>
+<span class="hidden" lang="en">Action plans to maximize opportunities and minimize threats.</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="relative h-80 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 md:order-first">
+<img alt="SWOT analizi diyagramı" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC22FaAs0O36PoURd5EAOwrihhF__oye1mNeE1eVy2p59Dr7eeG-upN0iJF117cc3zAdIRZsISOgcWQL-zQibJW20pViwvmy_QKLyUrh-7WgujGhUYVu8w_VY_j_y1_IeMPX_Co9IYK7XA2EPJ-pbw7BvWwMNCzI5Yl-RRSY27wY6y_EZ44sy9UGZshBCBCEYs4UBLDqjkit82liL43BcYJHcUQTQhpkNzrTggnDFRRr6ChIpYk9ZcpiL6xm1GWMVS-vVqoAZ1ucJF3"/>
+</div>
+</div>
+<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+<div class="flex flex-col space-y-4">
+<span class="material-symbols-outlined text-primary" style="font-size: 40px;">business_center</span>
+<h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+<span lang="tr">Sektöre Özel Raporlar</span>
+<span class="hidden" lang="en">Sector-Specific Reports</span>
+</h2>
+<p class="text-gray-600 dark:text-gray-400">
+<span lang="tr">Enerji, finans, teknoloji ve savunma gibi stratejik sektörlerin karşılaştığı benzersiz politik riskleri ve fırsatları analiz eden, özelleştirilmiş raporlar hazırlıyoruz. Sektörünüzün dinamiklerini ve politik gelişmelerin işinize etkilerini anlamanızı sağlıyoruz.</span>
+<span class="hidden" lang="en">We prepare customized reports analyzing the unique political risks and opportunities faced by strategic sectors such as energy, finance, technology, and defense. We help you understand your sector's dynamics and the impact of political developments on your business.</span>
+</p>
+<ul class="space-y-3 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Piyasa giriş stratejileri için politik fizibilite.</span>
+<span class="hidden" lang="en">Political feasibility for market entry strategies.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Düzenleyici ortam takibi ve analizi.</span>
+<span class="hidden" lang="en">Regulatory environment monitoring and analysis.</span>
+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary !text-[20px] mt-0.5">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">
+<span lang="tr">Rekabet analizi ve jeopolitik bağlam.</span>
+<span class="hidden" lang="en">Competitive analysis and geopolitical context.</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="relative h-80 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800">
+<img alt="Modern bir şehir silüeti" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA26bc0sI2nMbk5sazjwG7k-E3EkLcKQ-HxRJFgMpXmHwm9C1Tn4BUYOhPbf-m_5xwmOB1m_GfvqixkXIr8Nhlksspih4cLnWRLUZUASSDEabFVx9rAlF1M5S0gQC5RTP9ogo55YLEwFtyAHflLm8ugC7JK6xMvpfo2BI3TtQPKPK4VTmbQCzGZXFryPSCaQHDQAYGZRhr3Q2FwJspZ7OIJTjSmW1pa9wOulf97TLX272xCZeAkdmnPk9yhU92dVsimeVE0Mf5YxHLr"/>
+</div>
+</div>
+</section>
+<section class="mt-16 md:mt-24">
+<div class="bg-white dark:bg-gray-900/50 rounded-xl p-8 md:p-12 border border-gray-200 dark:border-gray-800">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="text-center md:text-left">
+<h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+<span lang="tr">Stratejik Adımlarınızı Birlikte Atalım</span>
+<span class="hidden" lang="en">Let's Take Your Strategic Steps Together</span>
+</h2>
+<p class="mt-2 text-gray-600 dark:text-gray-400">
+<span lang="tr">İhtiyaçlarınıza özel çözümlerimiz hakkında daha fazla bilgi almak için bizimle iletişime geçin.</span>
+<span class="hidden" lang="en">Contact us to learn more about our customized solutions for your needs.</span>
+</p>
+</div>
+<button class="flex-shrink-0 min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">
+<span lang="tr">İletişime Geçin</span>
+<span class="hidden" lang="en">Contact Us</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="w-full border-t border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark py-8 px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-2">
+<div class="size-5 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">EuroPolitika</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">
+<span lang="tr">Stratejik Öngörü ve Politik Risk Yönetimi.</span>
+<span class="hidden" lang="en">Strategic Foresight and Political Risk Management.</span>
+</p>
+</div>
+<div>
+<h4 class="font-semibold mb-3 text-gray-900 dark:text-white">
+<span lang="tr">Hızlı Linkler</span>
+<span class="hidden" lang="en">Quick Links</span>
+</h4>
+<ul class="space-y-2 text-sm">
+<li><a class="text-gray-600 dark:text-gray-400 hover:text-primary" href="#"><span lang="tr">Hakkımızda</span><span class="hidden" lang="en">About Us</span></a></li>
+<li><a class="text-gray-600 dark:text-gray-400 hover:text-primary" href="#"><span lang="tr">Hizmetlerimiz</span><span class="hidden" lang="en">Services</span></a></li>
+<li><a class="text-gray-600 dark:text-gray-400 hover:text-primary" href="#"><span lang="tr">İletişim</span><span class="hidden" lang="en">Contact</span></a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold mb-3 text-gray-900 dark:text-white">
+<span lang="tr">Yasal</span>
+<span class="hidden" lang="en">Legal</span>
+</h4>
+<ul class="space-y-2 text-sm">
+<li><a class="text-gray-600 dark:text-gray-400 hover:text-primary" href="#"><span lang="tr">Gizlilik Politikası</span><span class="hidden" lang="en">Privacy Policy</span></a></li>
+<li><a class="text-gray-600 dark:text-gray-400 hover:text-primary" href="#"><span lang="tr">Kullanım Şartları</span><span class="hidden" lang="en">Terms of Use</span></a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-6xl mx-auto mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500 dark:text-gray-400">
+<p>
+<span lang="tr">© 2024 EuroPolitika. Tüm hakları saklıdır.</span>
+<span class="hidden" lang="en">© 2024 EuroPolitika. All rights reserved.</span>
+</p>
+</div>
+</footer>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const langSwitcherBtn = document.getElementById('lang-switcher-btn');
+      const pageContainer = document.getElementById('page-container');
+      langSwitcherBtn.addEventListener('click', function() {
+        const currentLang = pageContainer.getAttribute('data-lang');
+        const newLang = currentLang === 'tr' ? 'en' : 'tr';
+        pageContainer.setAttribute('data-lang', newLang);
+        document.documentElement.lang = newLang;
+        updateContent(newLang);
+      });
+      function updateContent(lang) {
+        const elementsToHide = document.querySelectorAll(`[lang]:not([lang="${lang}"])`);
+        elementsToHide.forEach(el => el.classList.add('hidden'));
+        const elementsToShow = document.querySelectorAll(`[lang="${lang}"]`);
+        elementsToShow.forEach(el => el.classList.remove('hidden'));
+      }
+    });
+  </script>
+</body></html>

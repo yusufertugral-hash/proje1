@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ödeme Onayı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 1,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 px-4 sm:px-10 py-4">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">EuroPolitika</h2>
+</div>
+<div class="flex items-center justify-end gap-4">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700 text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-10 sm:py-16 md:py-20">
+<div class="layout-content-container flex w-full max-w-2xl flex-col px-4">
+<div class="flex flex-col items-center text-center gap-4 mb-10">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-4xl">check_circle</span>
+</div>
+<div class="flex flex-col gap-3">
+<p class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Ödemeniz Başarıyla Alındı</p>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal max-w-lg mx-auto">
+                                Aboneliğiniz başarıyla etkinleştirildi. EuroPolitika'nın sunduğu tüm premium analizlere artık erişebilirsiniz. Faturanız e-posta adresinize gönderildi.
+                            </p>
+</div>
+</div>
+<div class="w-full rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark/50">
+<div class="p-6">
+<h3 class="font-bold text-slate-900 dark:text-white mb-4">Sipariş Özeti</h3>
+<div class="space-y-3">
+<div class="flex justify-between gap-x-6 py-2">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Abonelik Paketi</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal text-right">Yıllık Premium Abonelik</p>
+</div>
+<div class="flex justify-between gap-x-6 py-2">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Sipariş Numarası</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal text-right">EP-202408-14532</p>
+</div>
+<div class="flex justify-between gap-x-6 py-2">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">İşlem Tarihi</p>
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal text-right">21 Ağustos 2024</p>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-800 p-6">
+<div class="flex justify-between gap-x-6 py-2">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Toplam Tutar</p>
+<p class="text-slate-900 dark:text-white text-sm font-bold leading-normal text-right">₺1,200.00</p>
+</div>
+</div>
+</div>
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="flex w-full sm:w-auto cursor-pointer items-center justify-center rounded-lg h-11 bg-gray-200 dark:bg-gray-800 text-slate-900 dark:text-white text-sm font-bold leading-normal tracking-[-0.015em] px-6 transition-colors hover:bg-gray-300 dark:hover:bg-gray-700">
+                            Hesabıma Git
+                        </button>
+<button class="flex w-full sm:w-auto cursor-pointer items-center justify-center rounded-lg h-11 bg-primary text-white text-sm font-bold leading-normal tracking-[-0.015em] px-6 transition-colors hover:bg-primary/90">
+                            Analizlere Göz At
+                        </button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
