@@ -370,23 +370,23 @@ async def get_status_checks():
 
 @api_router.get("/market/oil", response_model=OilPriceData)
 async def get_oil_prices():
-    """Get Brent and WTI crude oil prices"""
+    """Get Brent and WTI crude oil prices from Yahoo Finance"""
     timestamp = datetime.now(timezone.utc).isoformat()
     
-    # Try Alpha Vantage for Brent
-    brent_data = await fetch_alpha_vantage_quote("BZ=F")
-    wti_data = await fetch_alpha_vantage_quote("CL=F")
+    # Yahoo Finance symbols: BZ=F (Brent), CL=F (WTI)
+    brent_data = get_yahoo_quote("BZ=F")
+    wti_data = get_yahoo_quote("CL=F")
     
-    # Use mock data with realistic values if API fails
     if brent_data:
         brent = MarketData(
             symbol="BRENT",
-            price=brent_data["price"],
-            change=brent_data["change"],
-            change_percent=brent_data["change_percent"],
+            price=round(brent_data["price"], 2),
+            change=round(brent_data["change"], 2),
+            change_percent=round(brent_data["change_percent"], 2),
             timestamp=timestamp
         )
     else:
+        # Fallback to mock if Yahoo fails
         price, change, change_pct = generate_mock_price(62.45, 0.015)
         brent = MarketData(
             symbol="BRENT",
@@ -399,9 +399,9 @@ async def get_oil_prices():
     if wti_data:
         wti = MarketData(
             symbol="WTI",
-            price=wti_data["price"],
-            change=wti_data["change"],
-            change_percent=wti_data["change_percent"],
+            price=round(wti_data["price"], 2),
+            change=round(wti_data["change"], 2),
+            change_percent=round(wti_data["change_percent"], 2),
             timestamp=timestamp
         )
     else:
