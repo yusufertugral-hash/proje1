@@ -392,6 +392,242 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     return status_checks
 
+# ============== MACRO INDICATORS API ==============
+
+@api_router.get("/market/macro", response_model=MacroAnalysis)
+async def get_macro_indicators():
+    """Get macro-economic and macro-political indicators"""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    
+    # Gold (GC=F) - Safe haven demand
+    gold_data = get_yahoo_quote("GC=F")
+    if gold_data:
+        gold_signal = "BULLISH" if gold_data["change_percent"] > 1 else "BEARISH" if gold_data["change_percent"] < -1 else "NEUTRAL"
+        gold_interp = "Güvenli liman talebi artıyor - Kriz algısı yükseliyor" if gold_data["change_percent"] > 1 else "Güvenli liman talebi düşük - Risk iştahı yüksek" if gold_data["change_percent"] < -1 else "Altın stabil"
+        gold = MacroIndicator(
+            name="Gold", name_tr="Altın (XAU/USD)",
+            value=round(gold_data["price"], 2),
+            change=round(gold_data["change"], 2),
+            change_percent=round(gold_data["change_percent"], 2),
+            signal=gold_signal, interpretation=gold_interp, timestamp=timestamp
+        )
+    else:
+        gold = MacroIndicator(name="Gold", name_tr="Altın (XAU/USD)", value=2650.0, change=0, change_percent=0, signal="NEUTRAL", interpretation="Veri alınamadı", timestamp=timestamp)
+    
+    # DXY Dollar Index (DX-Y.NYB)
+    dxy_data = get_yahoo_quote("DX-Y.NYB")
+    if dxy_data:
+        dxy_signal = "BULLISH" if dxy_data["change_percent"] > 0.5 else "BEARISH" if dxy_data["change_percent"] < -0.5 else "NEUTRAL"
+        dxy_interp = "Dolar güçleniyor - Küresel risk algısı artıyor" if dxy_data["change_percent"] > 0.5 else "Dolar zayıflıyor - Risk iştahı artıyor" if dxy_data["change_percent"] < -0.5 else "Dolar stabil"
+        dxy = MacroIndicator(
+            name="DXY", name_tr="Dolar Endeksi",
+            value=round(dxy_data["price"], 2),
+            change=round(dxy_data["change"], 2),
+            change_percent=round(dxy_data["change_percent"], 2),
+            signal=dxy_signal, interpretation=dxy_interp, timestamp=timestamp
+        )
+    else:
+        dxy = MacroIndicator(name="DXY", name_tr="Dolar Endeksi", value=104.0, change=0, change_percent=0, signal="NEUTRAL", interpretation="Veri alınamadı", timestamp=timestamp)
+    
+    # US 10Y Treasury Yield (^TNX)
+    us10y_data = get_yahoo_quote("^TNX")
+    if us10y_data:
+        us10y_signal = "BEARISH" if us10y_data["change_percent"] < -2 else "BULLISH" if us10y_data["change_percent"] > 2 else "NEUTRAL"
+        us10y_interp = "Tahvil talebi artıyor - Güvenli limana kaçış" if us10y_data["change_percent"] < -2 else "Faiz yükseliyor - Risk iştahı" if us10y_data["change_percent"] > 2 else "Tahvil piyasası stabil"
+        us10y = MacroIndicator(
+            name="US10Y", name_tr="10Y ABD Tahvil Faizi",
+            value=round(us10y_data["price"], 3),
+            change=round(us10y_data["change"], 3),
+            change_percent=round(us10y_data["change_percent"], 2),
+            signal=us10y_signal, interpretation=us10y_interp, timestamp=timestamp
+        )
+    else:
+        us10y = MacroIndicator(name="US10Y", name_tr="10Y ABD Tahvil Faizi", value=4.5, change=0, change_percent=0, signal="NEUTRAL", interpretation="Veri alınamadı", timestamp=timestamp)
+    
+    # Defense Stocks Index (Average of LMT, RTX, NOC)
+    lmt = get_yahoo_quote("LMT")  # Lockheed Martin
+    rtx = get_yahoo_quote("RTX")  # Raytheon
+    noc = get_yahoo_quote("NOC")  # Northrop Grumman
+    
+    defense_prices = [d["price"] for d in [lmt, rtx, noc] if d]
+    defense_changes = [d["change_percent"] for d in [lmt, rtx, noc] if d]
+    
+    if defense_prices:
+        avg_change = sum(defense_changes) / len(defense_changes)
+        defense_signal = "BULLISH" if avg_change > 1.5 else "BEARISH" if avg_change < -1.5 else "NEUTRAL"
+        defense_interp = "Savunma hisseleri yükseliyor - Askeri operasyon beklentisi" if avg_change > 1.5 else "Savunma hisseleri düşüyor - Barış beklentisi" if avg_change < -1.5 else "Savunma sektörü stabil"
+        defense = MacroIndicator(
+            name="Defense", name_tr="Savunma Endeksi (LMT+RTX+NOC)",
+            value=round(sum(defense_prices) / len(defense_prices), 2),
+            change=round(avg_change * 5, 2),  # Approximate dollar change
+            change_percent=round(avg_change, 2),
+            signal=defense_signal, interpretation=defense_interp, timestamp=timestamp
+        )
+    else:
+        defense = MacroIndicator(name="Defense", name_tr="Savunma Endeksi", value=450.0, change=0, change_percent=0, signal="NEUTRAL", interpretation="Veri alınamadı", timestamp=timestamp)
+    
+    # USD/ILS (Israeli Shekel)
+    ils_data = get_yahoo_quote("ILS=X")
+    if ils_data:
+        # For ILS=X, higher means weaker shekel (more risk)
+        ils_signal = "BEARISH" if ils_data["change_percent"] > 0.5 else "BULLISH" if ils_data["change_percent"] < -0.5 else "NEUTRAL"
+        ils_interp = "Şekel zayıflıyor - İsrail risk algısı artıyor" if ils_data["change_percent"] > 0.5 else "Şekel güçleniyor - İsrail riski azalıyor" if ils_data["change_percent"] < -0.5 else "Şekel stabil"
+        usd_ils = MacroIndicator(
+            name="USD/ILS", name_tr="USD/İsrail Şekel",
+            value=round(ils_data["price"], 4),
+            change=round(ils_data["change"], 4),
+            change_percent=round(ils_data["change_percent"], 2),
+            signal=ils_signal, interpretation=ils_interp, timestamp=timestamp
+        )
+    else:
+        usd_ils = MacroIndicator(name="USD/ILS", name_tr="USD/İsrail Şekel", value=3.65, change=0, change_percent=0, signal="NEUTRAL", interpretation="Veri alınamadı", timestamp=timestamp)
+    
+    return MacroAnalysis(
+        gold=gold, dxy=dxy, us10y=us10y, defense_index=defense, usd_ils=usd_ils, timestamp=timestamp
+    )
+
+@api_router.get("/alert-level", response_model=AlertLevel)
+async def get_alert_level():
+    """Calculate overall alert level based on multiple indicators"""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    
+    # Fetch all data
+    oil_data = get_yahoo_quote("BZ=F")
+    vix_data = get_yahoo_quote("^VIX")
+    gold_data = get_yahoo_quote("GC=F")
+    dxy_data = get_yahoo_quote("DX-Y.NYB")
+    defense_lmt = get_yahoo_quote("LMT")
+    defense_rtx = get_yahoo_quote("RTX")
+    ils_data = get_yahoo_quote("ILS=X")
+    
+    score = 0
+    triggered = []
+    total_signals = 10
+    
+    # === PETROL KRİTERLERİ ===
+    if oil_data:
+        oil_price = oil_data["price"]
+        oil_change = oil_data["change_percent"]
+        
+        if oil_price >= 100:
+            score += 25
+            triggered.append(f"🚨 Petrol KRİTİK: ${oil_price:.0f} (>$100)")
+        elif oil_price >= 80:
+            score += 15
+            triggered.append(f"⚠️ Petrol YÜKSEK: ${oil_price:.0f} ($80-100)")
+        elif oil_price >= 70:
+            score += 10
+            triggered.append(f"⚡ Petrol DİKKAT: ${oil_price:.0f} ($70-80)")
+        elif oil_price >= 65:
+            score += 5
+            triggered.append(f"📊 Petrol UYARI: ${oil_price:.0f} (>$65)")
+        
+        if oil_change > 5:
+            score += 10
+            triggered.append(f"🔥 Petrol ANİ SIKIŞ: +%{oil_change:.1f} günlük")
+    
+    # === VIX KRİTERLERİ ===
+    if vix_data:
+        vix = vix_data["price"]
+        
+        if vix >= 35:
+            score += 20
+            triggered.append(f"🚨 VIX AŞIRI KORKU: {vix:.1f} (>35)")
+        elif vix >= 25:
+            score += 12
+            triggered.append(f"⚠️ VIX YÜKSEK: {vix:.1f} (25-35)")
+        elif vix >= 20:
+            score += 7
+            triggered.append(f"⚡ VIX DİKKAT: {vix:.1f} (20-25)")
+        elif vix >= 18:
+            score += 3
+            triggered.append(f"📊 VIX İZLE: {vix:.1f} (18-20)")
+    
+    # === ALTIN KRİTERLERİ ===
+    if gold_data:
+        gold_change = gold_data["change_percent"]
+        
+        if gold_change > 3:
+            score += 12
+            triggered.append(f"🥇 Altın SIKIŞI: +%{gold_change:.1f} - Panik alımı")
+        elif gold_change > 1.5:
+            score += 6
+            triggered.append(f"🥇 Altın yükseliyor: +%{gold_change:.1f}")
+    
+    # === SAVUNMA HİSSELERİ ===
+    defense_changes = []
+    if defense_lmt:
+        defense_changes.append(defense_lmt["change_percent"])
+    if defense_rtx:
+        defense_changes.append(defense_rtx["change_percent"])
+    
+    if defense_changes:
+        avg_defense = sum(defense_changes) / len(defense_changes)
+        if avg_defense > 3:
+            score += 15
+            triggered.append(f"✈️ Savunma hisseleri SIKIŞI: +%{avg_defense:.1f}")
+        elif avg_defense > 1.5:
+            score += 8
+            triggered.append(f"✈️ Savunma hisseleri yükseliyor: +%{avg_defense:.1f}")
+    
+    # === DOLAR ENDEKSİ ===
+    if dxy_data:
+        dxy_change = dxy_data["change_percent"]
+        if dxy_change > 1:
+            score += 5
+            triggered.append(f"💵 Dolar güçleniyor: +%{dxy_change:.1f} - Risk kaçışı")
+    
+    # === İSRAİL ŞEKEL ===
+    if ils_data:
+        ils_change = ils_data["change_percent"]
+        if ils_change > 1:
+            score += 8
+            triggered.append(f"🇮🇱 Şekel zayıflıyor: +%{ils_change:.1f} - Bölgesel risk")
+    
+    # === KOMBİNASYON BONUSLARI ===
+    oil_high = oil_data and oil_data["price"] >= 70
+    vix_high = vix_data and vix_data["price"] >= 20
+    gold_up = gold_data and gold_data["change_percent"] > 1
+    defense_up = defense_changes and sum(defense_changes)/len(defense_changes) > 1
+    
+    if oil_high and vix_high:
+        score += 10
+        triggered.append("🔴 KOMBİNASYON: Petrol + VIX birlikte yükseliyor")
+    
+    if oil_high and vix_high and gold_up:
+        score += 10
+        triggered.append("🔴 ÜÇLÜ SİNYAL: Petrol + VIX + Altın")
+    
+    if defense_up and oil_high:
+        score += 10
+        triggered.append("🔴 ASKERİ HAZIRLIK: Savunma hisseleri + Petrol")
+    
+    # === SEVİYE BELİRLEME ===
+    if score >= 70:
+        level = "RED_ALERT"
+        recommendation = "KIRMIZI ALARM: Birden fazla kritik gösterge tetiklendi. Acil pozisyon gözden geçirmesi önerilir. Operasyon olasılığı çok yüksek."
+    elif score >= 50:
+        level = "CRITICAL"
+        recommendation = "KRİTİK: Önemli risk sinyalleri mevcut. Portföy koruma stratejileri değerlendirilmeli. Operasyon hazırlık sinyalleri görülüyor."
+    elif score >= 30:
+        level = "HIGH"
+        recommendation = "YÜKSEK: Risk göstergeleri artıyor. Gelişmeleri yakından takip edin. Sınırlı operasyon senaryosu masada olabilir."
+    elif score >= 15:
+        level = "ELEVATED"
+        recommendation = "ARTMIŞ: Bazı uyarı sinyalleri mevcut. Normal izleme seviyesinin üstünde dikkat gerekli."
+    else:
+        level = "NORMAL"
+        recommendation = "NORMAL: Göstergeler normal seviyelerde. Rutin izleme yeterli."
+    
+    return AlertLevel(
+        level=level,
+        score=min(score, 100),
+        active_signals=len(triggered),
+        total_signals=total_signals,
+        triggered_conditions=triggered,
+        recommendation=recommendation
+    )
+
 # ============== MARKET DATA ROUTES ==============
 
 @api_router.get("/market/oil", response_model=OilPriceData)
