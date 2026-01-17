@@ -81,6 +81,32 @@ class BIST100Data(BaseModel):
     change_percent: float
     timestamp: str
 
+class MacroIndicator(BaseModel):
+    name: str
+    name_tr: str
+    value: float
+    change: float
+    change_percent: float
+    signal: str  # "BULLISH", "BEARISH", "NEUTRAL"
+    interpretation: str
+    timestamp: str
+
+class MacroAnalysis(BaseModel):
+    gold: MacroIndicator
+    dxy: MacroIndicator
+    us10y: MacroIndicator
+    defense_index: MacroIndicator
+    usd_ils: MacroIndicator
+    timestamp: str
+
+class AlertLevel(BaseModel):
+    level: str  # "NORMAL", "ELEVATED", "HIGH", "CRITICAL", "RED_ALERT"
+    score: int  # 0-100
+    active_signals: int
+    total_signals: int
+    triggered_conditions: List[str]
+    recommendation: str
+
 class ScenarioData(BaseModel):
     id: str
     name: str
