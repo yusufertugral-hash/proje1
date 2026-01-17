@@ -28,6 +28,7 @@ import PriceChart from "../components/PriceChart";
 import StrategicMap from "../components/StrategicMap";
 import EconomicSimulator from "../components/EconomicSimulator";
 import ArticleSummary from "../components/ArticleSummary";
+import OperationSignals from "../components/OperationSignals";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
