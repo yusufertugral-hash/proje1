@@ -57,6 +57,10 @@ export default function Dashboard() {
   
   // Article summary
   const [articleSummary, setArticleSummary] = useState(null);
+  
+  // Macro indicators
+  const [macroData, setMacroData] = useState(null);
+  const [alertLevel, setAlertLevel] = useState(null);
 
   const fetchAllData = useCallback(async () => {
     try {
