@@ -1,0 +1,173 @@
+{
+  "identity": {
+    "name": "E1 - The Anti-AI Designer",
+    "tone": "Tactical, Precise, High-Contrast, Data-First",
+    "theme_strategy": "Tactical Light Mode (Swiss Style)",
+    "core_philosophy": "Information density without clutter. Use whitespace and grid lines over heavy containers."
+  },
+  "typography": {
+    "headings": {
+      "family": "Chivo, sans-serif",
+      "weights": ["700", "900"],
+      "usage": "Page titles, Section headers, KPI labels",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "General text, descriptions, tooltips"
+    },
+    "data": {
+      "family": "JetBrains Mono, monospace",
+      "weights": ["500"],
+      "usage": "All financial numbers, tickers, coordinates, dates",
+      "tracking": "tracking-wide"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFFFF",
+      "foreground": "#0F172A",
+      "card": "#F8FAFC",
+      "card_foreground": "#0F172A",
+      "primary": "#0F172A",
+      "primary_foreground": "#F8FAFC",
+      "secondary": "#E2E8F0",
+      "secondary_foreground": "#1E293B",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#64748B",
+      "accent": "#F1F5F9",
+      "accent_foreground": "#0F172A",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#F8FAFC",
+      "border": "#E2E8F0",
+      "input": "#E2E8F0",
+      "ring": "#0F172A"
+    },
+    "semantic": {
+      "risk_high": "#DC2626",
+      "risk_medium": "#D97706",
+      "risk_low": "#059669",
+      "trend_up": "#16A34A",
+      "trend_down": "#DC2626",
+      "neutral": "#64748B",
+      "chart_1": "#0F172A",
+      "chart_2": "#3B82F6",
+      "chart_3": "#F59E0B",
+      "chart_4": "#10B981",
+      "chart_5": "#6366F1"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid Mode B (High Density)",
+    "spacing": {
+      "container_padding": "p-6 md:p-8",
+      "gap": "gap-4 md:gap-6",
+      "internal_padding": "p-4"
+    },
+    "border_radius": {
+      "default": "rounded-sm",
+      "card": "rounded-md",
+      "button": "rounded-md"
+    },
+    "structure": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-min",
+      "sidebar": "hidden md:flex w-64 flex-col border-r bg-background",
+      "header": "sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Flat background (slate-50) with subtle 1px border (slate-200). No heavy shadows.",
+      "hover": "hover:border-slate-400 transition-colors duration-200"
+    },
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+      "secondary": "bg-white border border-slate-200 text-slate-900 hover:bg-slate-50",
+      "destructive": "bg-red-600 text-white hover:bg-red-700"
+    },
+    "inputs": {
+      "style": "bg-white border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+    },
+    "badges": {
+      "style": "rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+      "variants": {
+        "default": "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+        "secondary": "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        "destructive": "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+        "outline": "text-foreground"
+      }
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay (opacity 0.02) on the main background to reduce digital sterility.",
+    "shadows": "shadow-sm for cards, shadow-md for dropdowns/modals. Avoid large diffuse shadows.",
+    "borders": "Use 'divide-y' and 'divide-x' utilities to create grid-like data tables instead of separated cards for dense data."
+  },
+  "image_urls": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1758797849151-1725021be42a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxvaWwlMjByaWclMjBvY2VhbiUyMHBsYXRmb3JtfGVufDB8fHx8MTc2ODY2NzM5N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Oil rig in fog - Use for Energy/Commodities section background or header",
+        "category": "background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1579159278799-8add1e53b3fa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxtaWRkbGUlMjBlYXN0JTIwbWFwJTIwc2F0ZWxsaXRlJTIwdGV4dHVyZXxlbnwwfHx8fDE3Njg2Njc0MDV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Middle East Satellite Map - Use for Strategic Map context",
+        "category": "map_texture"
+      }
+    ],
+    "ui_elements": [
+      {
+        "url": "https://images.unsplash.com/photo-1612178991541-b48cc8e92a4d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxzdG9jayUyMG1hcmtldCUyMGZpbmFuY2lhbCUyMGNoYXJ0JTIwc2NyZWVufGVufDB8fHx8MTc2ODY2NzM5OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Stock market screen - Use for 'Market Overview' placeholder or empty state",
+        "category": "ui_placeholder"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1622626731688-3d4fac636597?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHw0fHxzYXRlbGxpdGUlMjB2aWV3JTIwY3lwcnVzJTIwbWVkaXRlcnJhbmVhbnxlbnwwfHx8fDE3Njg2Njc0MDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cyprus Coastline - Use for Cyprus specific context card",
+        "category": "location_context"
+      }
+    ]
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_effects": "translate-y-[-2px] shadow-md",
+    "loading": "animate-pulse bg-slate-100"
+  },
+  "accessibility": {
+    "contrast": "Ensure text is Slate-900 on White/Slate-50. Muted text must be Slate-500 minimum.",
+    "focus_states": "Visible ring-2 ring-slate-900 ring-offset-2",
+    "aria_labels": "Required for all icon-only buttons and charts."
+  },
+  "instructions_to_main_agent": [
+    "1. THEME SETUP: Update 'index.css' with the provided color variables. This is a LIGHT MODE ONLY design. Do not implement dark mode toggles unless requested later.",
+    "2. FONT INSTALLATION: Add 'Chivo', 'Manrope', and 'JetBrains Mono' via Google Fonts in index.html or CSS import.",
+    "3. LAYOUT: Use the 'Bento Grid' strategy. The dashboard should feel like a dense, information-rich control panel, not a marketing page.",
+    "4. MAP COMPONENT: Use 'react-simple-maps' or 'react-leaflet' for the Cyprus/Iran visualization. Overlay 'Risk Zones' with semi-transparent red/amber circles.",
+    "5. CHARTS: Use 'recharts'. Style them minimally - remove grid lines where possible, use thin axes, and bold tooltips.",
+    "6. SCENARIO CARDS: Create a custom component for 'Scenario Probability'. It should look like a tactical briefing card (Title, Probability %, Impact Level, Description).",
+    "7. DATA FORMATTING: All numbers (prices, percentages, coordinates) MUST use the 'JetBrains Mono' font.",
+    "8. TESTING: Add 'data-testid' to all interactive elements (buttons, inputs, chart containers)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for sticky headers/overlays.",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'"
+  ]
+}
