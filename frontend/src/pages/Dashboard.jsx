@@ -74,7 +74,9 @@ export default function Dashboard() {
         histVixRes,
         locationsRes,
         distanceRes,
-        articleRes
+        articleRes,
+        macroRes,
+        alertRes
       ] = await Promise.all([
         axios.get(`${API}/market/oil`),
         axios.get(`${API}/market/vix`),
@@ -85,7 +87,9 @@ export default function Dashboard() {
         axios.get(`${API}/historical/vix?period=1M`),
         axios.get(`${API}/map/locations`),
         axios.get(`${API}/map/distance`),
-        axios.get(`${API}/article/summary`)
+        axios.get(`${API}/article/summary`),
+        axios.get(`${API}/market/macro`),
+        axios.get(`${API}/alert-level`)
       ]);
       
       setOilData(oilRes.data);
@@ -98,6 +102,8 @@ export default function Dashboard() {
       setMapLocations(locationsRes.data);
       setDistanceInfo(distanceRes.data);
       setArticleSummary(articleRes.data);
+      setMacroData(macroRes.data);
+      setAlertLevel(alertRes.data);
       setLastUpdated(new Date());
       
     } catch (error) {
