@@ -29,6 +29,7 @@ import StrategicMap from "../components/StrategicMap";
 import EconomicSimulator from "../components/EconomicSimulator";
 import ArticleSummary from "../components/ArticleSummary";
 import OperationSignals from "../components/OperationSignals";
+import { MacroIndicatorsPanel, AlertLevelPanel } from "../components/MacroIndicators";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
