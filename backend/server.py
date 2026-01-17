@@ -580,42 +580,53 @@ async def get_distance_info():
 
 @api_router.get("/historical/oil")
 async def get_historical_oil(period: str = Query(default="1M", enum=["1W", "1M", "3M", "6M", "1Y"])):
-    """Get historical oil price data"""
+    """Get historical oil price data from Yahoo Finance"""
+    period_map = {"1W": "5d", "1M": "1mo", "3M": "3mo", "6M": "6mo", "1Y": "1y"}
+    yf_period = period_map.get(period, "1mo")
+    
+    # Try Yahoo Finance for Brent
+    data = get_yahoo_historical("BZ=F", yf_period)
+    
+    if data:
+        return HistoricalData(symbol="BRENT", data=[TimeSeriesPoint(**d) for d in data], period=period)
+    
+    # Fallback to mock
     periods = {"1W": 7, "1M": 30, "3M": 90, "6M": 180, "1Y": 365}
     days = periods.get(period, 30)
-    
     base_price = 62.0
-    data = []
+    mock_data = []
     
     for i in range(days):
         date = datetime.now(timezone.utc) - timedelta(days=days-i)
-        # Simulate price movement
         price = base_price + random.uniform(-5, 5) + (i * 0.01)
-        data.append(TimeSeriesPoint(
-            date=date.strftime("%Y-%m-%d"),
-            value=round(price, 2)
-        ))
+        mock_data.append(TimeSeriesPoint(date=date.strftime("%Y-%m-%d"), value=round(price, 2)))
     
-    return HistoricalData(symbol="BRENT", data=data, period=period)
+    return HistoricalData(symbol="BRENT", data=mock_data, period=period)
 
 @api_router.get("/historical/vix")
 async def get_historical_vix(period: str = Query(default="1M", enum=["1W", "1M", "3M", "6M", "1Y"])):
-    """Get historical VIX data"""
+    """Get historical VIX data from Yahoo Finance"""
+    period_map = {"1W": "5d", "1M": "1mo", "3M": "3mo", "6M": "6mo", "1Y": "1y"}
+    yf_period = period_map.get(period, "1mo")
+    
+    # Try Yahoo Finance for VIX
+    data = get_yahoo_historical("^VIX", yf_period)
+    
+    if data:
+        return HistoricalData(symbol="VIX", data=[TimeSeriesPoint(**d) for d in data], period=period)
+    
+    # Fallback to mock
     periods = {"1W": 7, "1M": 30, "3M": 90, "6M": 180, "1Y": 365}
     days = periods.get(period, 30)
-    
     base_vix = 18.0
-    data = []
+    mock_data = []
     
     for i in range(days):
         date = datetime.now(timezone.utc) - timedelta(days=days-i)
         vix = base_vix + random.uniform(-3, 3)
-        data.append(TimeSeriesPoint(
-            date=date.strftime("%Y-%m-%d"),
-            value=round(vix, 2)
-        ))
+        mock_data.append(TimeSeriesPoint(date=date.strftime("%Y-%m-%d"), value=round(vix, 2)))
     
-    return HistoricalData(symbol="VIX", data=data, period=period)
+    return HistoricalData(symbol="VIX", data=mock_data, period=period)
 
 @api_router.get("/historical/bist")
 async def get_historical_bist(period: str = Query(default="1M", enum=["1W", "1M", "3M", "6M", "1Y"])):
