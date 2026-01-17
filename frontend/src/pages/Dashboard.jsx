@@ -296,6 +296,14 @@ export default function Dashboard() {
 
               {/* Overview Tab */}
               <TabsContent value="overview" className="space-y-6">
+                {/* Operation Signals - Ana Gösterge Paneli */}
+                <OperationSignals 
+                  oilData={oilData}
+                  vixData={vixData}
+                  exchangeRates={exchangeRates}
+                  bistData={bistData}
+                />
+
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Oil Price Chart */}
                   {historicalOil && (
