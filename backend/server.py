@@ -418,18 +418,18 @@ async def get_oil_prices():
 
 @api_router.get("/market/vix", response_model=VIXData)
 async def get_vix():
-    """Get VIX (Volatility Index) data"""
+    """Get VIX (Volatility Index) data from Yahoo Finance"""
     timestamp = datetime.now(timezone.utc).isoformat()
     
-    # Try Alpha Vantage
-    vix_data = await fetch_alpha_vantage_quote("VIX")
+    # Yahoo Finance symbol: ^VIX
+    vix_data = get_yahoo_quote("^VIX")
     
     if vix_data and vix_data["price"] > 0:
         value = vix_data["price"]
         change = vix_data["change"]
         change_pct = vix_data["change_percent"]
     else:
-        # Mock realistic VIX data
+        # Fallback to mock
         value, change, change_pct = generate_mock_price(18.45, 0.03)
     
     return VIXData(
