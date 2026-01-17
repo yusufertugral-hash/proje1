@@ -230,6 +230,56 @@ MAP_LOCATIONS = [
     )
 ]
 
+# ============== YAHOO FINANCE FUNCTIONS ==============
+
+def get_yahoo_quote(symbol: str) -> Optional[dict]:
+    """Fetch real-time quote from Yahoo Finance"""
+    try:
+        ticker = yf.Ticker(symbol)
+        hist = ticker.history(period="2d")
+        
+        if hist.empty:
+            return None
+        
+        current_price = hist['Close'].iloc[-1]
+        
+        if len(hist) >= 2:
+            prev_price = hist['Close'].iloc[-2]
+            change = current_price - prev_price
+            change_pct = (change / prev_price) * 100
+        else:
+            change = 0
+            change_pct = 0
+        
+        return {
+            "price": float(current_price),
+            "change": float(change),
+            "change_percent": float(change_pct)
+        }
+    except Exception as e:
+        logger.error(f"Yahoo Finance error for {symbol}: {e}")
+        return None
+
+def get_yahoo_historical(symbol: str, period: str = "1mo") -> Optional[List[dict]]:
+    """Fetch historical data from Yahoo Finance"""
+    try:
+        ticker = yf.Ticker(symbol)
+        hist = ticker.history(period=period)
+        
+        if hist.empty:
+            return None
+        
+        data = []
+        for date, row in hist.iterrows():
+            data.append({
+                "date": date.strftime("%Y-%m-%d"),
+                "value": float(row['Close'])
+            })
+        return data
+    except Exception as e:
+        logger.error(f"Yahoo Finance historical error for {symbol}: {e}")
+        return None
+
 # ============== HELPER FUNCTIONS ==============
 
 def generate_mock_price(base: float, volatility: float = 0.02) -> tuple:
