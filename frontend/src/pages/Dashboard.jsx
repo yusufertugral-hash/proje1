@@ -32,6 +32,7 @@ import ArticleSummary from "../components/ArticleSummary";
 import OperationSignals from "../components/OperationSignals";
 import { MacroIndicatorsPanel, AlertLevelPanel } from "../components/MacroIndicators";
 import AIAnalysisPanel from "../components/AIAnalysisPanel";
+import BBVAGeopoliticalPanel from "../components/BBVAGeopoliticalPanel";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
