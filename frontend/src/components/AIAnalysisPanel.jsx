@@ -494,29 +494,94 @@ export const AIAnalysisPanel = () => {
       {analysis?.news_sentiment && (
         <Card className="border-slate-200">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg font-bold">Haber Duygu Analizi</CardTitle>
-            <CardDescription>Son haberlerden derlenen sentiment skoru</CardDescription>
+            <CardTitle className="text-lg font-bold">📰 Haber Duygu Analizi</CardTitle>
+            <CardDescription>
+              Gerçek zamanlı haber kaynaklarından sentiment analizi
+            </CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-4">
-              <div className={`text-4xl font-bold ${
-                analysis.news_sentiment.overall_sentiment > 0.6 ? 'text-emerald-600' :
-                analysis.news_sentiment.overall_sentiment < 0.4 ? 'text-red-600' : 'text-amber-600'
-              }`}>
-                {(analysis.news_sentiment.overall_sentiment * 100).toFixed(0)}%
-              </div>
-              <div>
-                <Badge className={`${
-                  analysis.news_sentiment.sentiment_label === 'Pozitif' ? 'bg-emerald-100 text-emerald-800' :
-                  analysis.news_sentiment.sentiment_label === 'Negatif' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className={`text-4xl font-bold ${
+                  analysis.news_sentiment.overall_sentiment > 0.6 ? 'text-emerald-600' :
+                  analysis.news_sentiment.overall_sentiment < 0.4 ? 'text-red-600' : 'text-amber-600'
                 }`}>
-                  {analysis.news_sentiment.sentiment_label}
-                </Badge>
-                <p className="text-xs text-slate-500 mt-1">
-                  {analysis.news_sentiment.source_count} kaynak analiz edildi
-                </p>
+                  {(analysis.news_sentiment.overall_sentiment * 100).toFixed(0)}%
+                </div>
+                <div>
+                  <Badge className={`${
+                    analysis.news_sentiment.sentiment_label === 'Pozitif' ? 'bg-emerald-100 text-emerald-800' :
+                    analysis.news_sentiment.sentiment_label === 'Negatif' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
+                  }`}>
+                    {analysis.news_sentiment.sentiment_label}
+                  </Badge>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {analysis.news_sentiment.source_count} kaynak • {analysis.news_sentiment.total_articles || 0} haber analiz edildi
+                  </p>
+                </div>
               </div>
             </div>
+
+            {/* Sources */}
+            {analysis.news_sentiment.sources && analysis.news_sentiment.sources.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-slate-700">Kaynaklar:</p>
+                <div className="flex flex-wrap gap-2">
+                  {analysis.news_sentiment.sources.slice(0, 8).map((source, i) => (
+                    <Badge key={i} variant="outline" className="text-xs">
+                      {source}
+                    </Badge>
+                  ))}
+                  {analysis.news_sentiment.sources.length > 8 && (
+                    <Badge variant="outline" className="text-xs">
+                      +{analysis.news_sentiment.sources.length - 8} daha
+                    </Badge>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Headlines */}
+            {analysis.news_sentiment.sample_headlines && analysis.news_sentiment.sample_headlines.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-slate-700">Son Haberler:</p>
+                <div className="max-h-64 overflow-y-auto space-y-2">
+                  {analysis.news_sentiment.sample_headlines.slice(0, 6).map((headline, i) => (
+                    <a 
+                      key={i}
+                      href={headline.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`block p-3 rounded-lg border transition-colors hover:bg-slate-50 ${
+                        headline.sentiment === 'positive' ? 'border-emerald-200 bg-emerald-50/50' :
+                        headline.sentiment === 'negative' ? 'border-red-200 bg-red-50/50' : 'border-slate-200'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-sm text-slate-800 font-medium line-clamp-2">
+                          {headline.title}
+                        </p>
+                        <span className={`text-xs px-2 py-0.5 rounded ${
+                          headline.sentiment === 'positive' ? 'bg-emerald-100 text-emerald-700' :
+                          headline.sentiment === 'negative' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'
+                        }`}>
+                          {headline.sentiment === 'positive' ? '↑' : headline.sentiment === 'negative' ? '↓' : '•'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {headline.source} • {headline.publishedAt ? new Date(headline.publishedAt).toLocaleDateString('tr-TR') : ''}
+                      </p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {analysis.news_sentiment.error && (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
+                Hata: {analysis.news_sentiment.error}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
