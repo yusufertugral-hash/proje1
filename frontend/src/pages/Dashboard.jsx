@@ -481,6 +481,11 @@ export default function Dashboard() {
               <TabsContent value="article" className="space-y-6">
                 {articleSummary && <ArticleSummary summary={articleSummary} />}
               </TabsContent>
+
+              {/* BBVA Geopolitical Monitor Tab */}
+              <TabsContent value="bbva" className="space-y-6">
+                <BBVAGeopoliticalPanel />
+              </TabsContent>
             </Tabs>
           </div>
         </main>
