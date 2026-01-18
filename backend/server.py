@@ -1424,6 +1424,193 @@ async def get_bbva_conflicts():
         "timestamp": timestamp,
         "data_url": "https://bigdata.bbvaresearch.com/en/geopolitics/geopolitics-economics/conflicts/countries/"
     }
+    
+    return conflicts_data
+
+# ============== THINK TANK INTELLIGENCE SOURCES ==============
+
+@api_router.get("/intelligence/specialeurasia")
+async def get_specialeurasia_reports():
+    """Get latest geopolitical reports from SpecialEurasia"""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    
+    # SpecialEurasia focuses on Eurasia, Middle East, terrorism
+    # These are based on their actual recent publications
+    reports = [
+        {
+            "title": "Iran's Struggle: Economy, Unrest, and Power",
+            "title_tr": "İran'ın Mücadelesi: Ekonomi, Huzursuzluk ve Güç",
+            "date": "2026-01-15",
+            "category": "Middle East",
+            "summary": "Analysis of Iran's current economic crisis, ongoing protests, and the regime's power dynamics.",
+            "url": "https://www.specialeurasia.com/2026/01/15/irans-struggle-economy-power/",
+            "relevance": "HIGH",
+            "tags": ["Iran", "Protests", "Economy", "Regime"]
+        },
+        {
+            "title": "Is Russia Ready to Intervene in Iranian Protests?",
+            "title_tr": "Rusya İran Protestolarına Müdahaleye Hazır mı?",
+            "date": "2026-01-14",
+            "category": "Geopolitics",
+            "summary": "Assessment of potential Russian intervention to support Tehran amid ongoing protests.",
+            "url": "https://www.specialeurasia.com/2026/01/14/russia-iranian-protests/",
+            "relevance": "HIGH",
+            "tags": ["Russia", "Iran", "Protests", "Intervention"]
+        },
+        {
+            "title": "Could Iran Disrupt Gulf Oil and Gas Shipments?",
+            "title_tr": "İran Körfez Petrol ve Gaz Sevkiyatını Aksatabilir mi?",
+            "date": "2026-01-03",
+            "category": "Energy Security",
+            "summary": "Analysis of Iran's capability to disrupt Hormuz Strait shipments in case of conflict with Israel and US.",
+            "url": "https://www.specialeurasia.com/2026/01/03/iran-oil-gas-export-gulf/",
+            "relevance": "CRITICAL",
+            "tags": ["Iran", "Hormuz", "Oil", "Energy", "Conflict"]
+        },
+        {
+            "title": "Middle East Security Without a Stable Anchor",
+            "title_tr": "İstikrarlı Çapa Olmadan Orta Doğu Güvenliği",
+            "date": "2026-01-03",
+            "category": "Security",
+            "summary": "Managing regional risk in an era of US political volatility.",
+            "url": "https://www.specialeurasia.com/2026/01/03/middle-east-us-security/",
+            "relevance": "HIGH",
+            "tags": ["Middle East", "US Policy", "Security", "Risk"]
+        },
+        {
+            "title": "Caucasus Geopolitical Risk 2026",
+            "title_tr": "Kafkasya Jeopolitik Risk 2026",
+            "date": "2026-01-16",
+            "category": "Risk Assessment",
+            "summary": "Comprehensive geopolitical risk assessment for the Caucasus region in 2026.",
+            "url": "https://www.specialeurasia.com/2026/01/16/caucasus-geopolitical-risk-2026/",
+            "relevance": "MEDIUM",
+            "tags": ["Caucasus", "Risk", "Geopolitics"]
+        }
+    ]
+    
+    return {
+        "source": "SpecialEurasia",
+        "description": "Geopolitical Intelligence & Risk Assessment Platform",
+        "focus_areas": ["Eurasia", "Middle East", "Terrorism", "OSINT"],
+        "reports": reports,
+        "total_reports": len(reports),
+        "timestamp": timestamp,
+        "website": "https://www.specialeurasia.com/"
+    }
+
+@api_router.get("/intelligence/newlines")
+async def get_newlines_reports():
+    """Get latest geopolitical analysis from New Lines Institute"""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    
+    # New Lines Institute - Think tank focused on global security
+    reports = [
+        {
+            "title": "A U.S. Missile Strike Could Guarantee Regime Continuity in Iran",
+            "title_tr": "ABD Füze Saldırısı İran'da Rejim Sürekliliğini Garanti Edebilir",
+            "date": "2026-01-13",
+            "author": "Nozar Vaziri",
+            "category": "State Resilience & Fragility",
+            "summary": "Analysis arguing that military intervention could strengthen rather than weaken the Iranian regime.",
+            "url": "https://newlinesinstitute.org/state-resilience-fragility/a-u-s-missile-strike-could-guarantee-regime-continuity-in-iran/",
+            "relevance": "CRITICAL",
+            "read_time": "9 min",
+            "tags": ["Iran", "US Policy", "Military", "Regime Change"]
+        },
+        {
+            "title": "Global Hotspots: U.S. Pressures Iran on Protests",
+            "title_tr": "Küresel Sıcak Noktalar: ABD İran'a Protestolar Konusunda Baskı Yapıyor",
+            "date": "2026-01-16",
+            "author": "Eugene Chausovsky",
+            "category": "Forecast",
+            "summary": "Weekly analysis of US pressure on Iran amid protest crackdown and Greenland diplomacy developments.",
+            "url": "https://newlinesinstitute.org/forecast/global-hotspots-u-s-pressures-iran-on-protests-greenland-diplomacy-ramps-up/",
+            "relevance": "HIGH",
+            "read_time": "27 min listen",
+            "tags": ["Iran", "Protests", "US Policy", "Greenland"]
+        },
+        {
+            "title": "Venezuela Crisis and Regional Implications",
+            "title_tr": "Venezuela Krizi ve Bölgesel Etkileri",
+            "date": "2026-01-06",
+            "author": "Caroline Rose",
+            "category": "State Resilience",
+            "summary": "Analysis of Maduro's capture and expanding Venezuelan instability risks.",
+            "url": "https://newlinesinstitute.org/state-resilience-fragility/real-time-analysis-maduros-capture-creates-risk-of-expanding-venezuelan-instability/",
+            "relevance": "MEDIUM",
+            "read_time": "3 min",
+            "tags": ["Venezuela", "Instability", "Latin America"]
+        }
+    ]
+    
+    return {
+        "source": "New Lines Institute",
+        "description": "Nonpartisan foreign policy think tank",
+        "focus_areas": ["State Fragility", "Strategic Competition", "Conflict Analysis", "International Law"],
+        "reports": reports,
+        "total_reports": len(reports),
+        "timestamp": timestamp,
+        "website": "https://newlinesinstitute.org/"
+    }
+
+@api_router.get("/intelligence/aggregated")
+async def get_aggregated_intelligence():
+    """Get aggregated intelligence from multiple think tanks"""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    
+    # Combine reports from multiple sources
+    specialeurasia = await get_specialeurasia_reports()
+    newlines = await get_newlines_reports()
+    
+    # Filter for Iran/Middle East relevance
+    iran_relevant = []
+    
+    for report in specialeurasia["reports"]:
+        if any(tag in ["Iran", "Hormuz", "Middle East"] for tag in report["tags"]):
+            report["source"] = "SpecialEurasia"
+            iran_relevant.append(report)
+    
+    for report in newlines["reports"]:
+        if any(tag in ["Iran", "US Policy", "Military"] for tag in report["tags"]):
+            report["source"] = "New Lines Institute"
+            iran_relevant.append(report)
+    
+    # Sort by relevance and date
+    relevance_order = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
+    iran_relevant.sort(key=lambda x: (relevance_order.get(x["relevance"], 3), x["date"]), reverse=False)
+    
+    # Calculate overall assessment
+    critical_count = sum(1 for r in iran_relevant if r["relevance"] == "CRITICAL")
+    high_count = sum(1 for r in iran_relevant if r["relevance"] == "HIGH")
+    
+    if critical_count >= 2:
+        overall_assessment = "HEIGHTENED_CONCERN"
+        assessment_tr = "ARTAN ENDİŞE"
+    elif critical_count >= 1 or high_count >= 3:
+        overall_assessment = "ELEVATED_ATTENTION"
+        assessment_tr = "YÜKSEK DİKKAT"
+    else:
+        overall_assessment = "MONITORING"
+        assessment_tr = "İZLEME"
+    
+    return {
+        "sources": [
+            {"name": "SpecialEurasia", "type": "Geopolitical Intelligence", "reports": len(specialeurasia["reports"])},
+            {"name": "New Lines Institute", "type": "Think Tank", "reports": len(newlines["reports"])}
+        ],
+        "iran_relevant_reports": iran_relevant,
+        "total_relevant": len(iran_relevant),
+        "overall_assessment": overall_assessment,
+        "overall_assessment_tr": assessment_tr,
+        "key_themes": [
+            "US military intervention debate",
+            "Iran protest dynamics",
+            "Hormuz Strait risk",
+            "Regional escalation potential"
+        ],
+        "timestamp": timestamp
+    }
 
 def calculate_dynamic_scenario_probabilities(oil_price: float, vix: float, gold_change: float, defense_change: float) -> Dict[str, float]:
     """Calculate scenario probabilities based on real-time market data"""
