@@ -986,46 +986,217 @@ async def get_article_summary():
 # ============== AI ANALYSIS SYSTEM ==============
 
 async def fetch_news_sentiment():
-    """Fetch and analyze news sentiment using web search simulation"""
-    # In production, this would use Twitter API or News API
-    # For now, return structured mock data that changes based on market conditions
-    oil_data = get_yahoo_quote("BZ=F")
-    vix_data = get_yahoo_quote("^VIX")
+    """Fetch and analyze news sentiment from NewsAPI"""
+    timestamp = datetime.now(timezone.utc).isoformat()
     
-    # Simulate news sentiment based on market conditions
-    if oil_data and vix_data:
-        oil_price = oil_data["price"]
-        vix_value = vix_data["price"]
-        
-        # Higher oil/VIX = more negative sentiment
-        base_sentiment = 0.5  # Neutral
-        if oil_price > 80:
-            base_sentiment -= 0.2
-        if vix_value > 25:
-            base_sentiment -= 0.15
-        if oil_price > 100 and vix_value > 30:
-            base_sentiment -= 0.2
-        
-        sentiment_score = max(0, min(1, base_sentiment + random.uniform(-0.1, 0.1)))
-        
+    if not NEWS_API_KEY:
         return {
-            "overall_sentiment": sentiment_score,
-            "sentiment_label": "Pozitif" if sentiment_score > 0.6 else "Negatif" if sentiment_score < 0.4 else "Nötr",
-            "sample_headlines": [
-                {"title": "Orta Doğu'da gerilim devam ediyor", "sentiment": "negative"},
-                {"title": "Petrol fiyatları izleniyor", "sentiment": "neutral"},
-                {"title": "Diplomatik görüşmeler sürüyor", "sentiment": "positive"}
-            ],
-            "source_count": 15,
-            "analysis_time": datetime.now(timezone.utc).isoformat()
+            "overall_sentiment": 0.5,
+            "sentiment_label": "Veri Yok",
+            "sample_headlines": [],
+            "sources": [],
+            "source_count": 0,
+            "analysis_time": timestamp,
+            "error": "NewsAPI key not configured"
         }
     
+    try:
+        # Search for Iran, Cyprus, Middle East military news
+        keywords = "(Iran OR İran) AND (Cyprus OR Kıbrıs OR military OR askeri OR operation OR operasyon OR Hormuz OR missile OR füze)"
+        
+        async with httpx.AsyncClient() as client:
+            # Fetch from NewsAPI - everything endpoint
+            response = await client.get(
+                "https://newsapi.org/v2/everything",
+                params={
+                    "q": "Iran Cyprus military OR Iran Middle East conflict OR Iran Hormuz",
+                    "language": "en",
+                    "sortBy": "publishedAt",
+                    "pageSize": 20,
+                    "apiKey": NEWS_API_KEY
+                },
+                timeout=15
+            )
+            
+            data = response.json()
+            
+            if data.get("status") != "ok":
+                logger.error(f"NewsAPI error: {data.get('message', 'Unknown error')}")
+                return {
+                    "overall_sentiment": 0.5,
+                    "sentiment_label": "API Hatası",
+                    "sample_headlines": [],
+                    "sources": [],
+                    "source_count": 0,
+                    "analysis_time": timestamp,
+                    "error": data.get("message", "API error")
+                }
+            
+            articles = data.get("articles", [])
+            
+            if not articles:
+                return {
+                    "overall_sentiment": 0.5,
+                    "sentiment_label": "Haber Yok",
+                    "sample_headlines": [],
+                    "sources": [],
+                    "source_count": 0,
+                    "analysis_time": timestamp
+                }
+            
+            # Analyze sentiment using keywords
+            positive_words = ["peace", "diplomatic", "talks", "agreement", "stability", "calm", "negotiate", "barış", "diplomasi"]
+            negative_words = ["attack", "strike", "war", "conflict", "tension", "missile", "threat", "military", "bomb", "saldırı", "savaş", "gerilim", "füze", "tehdit"]
+            
+            sentiment_scores = []
+            headlines_with_sentiment = []
+            sources_used = set()
+            
+            for article in articles[:15]:  # Analyze top 15 articles
+                title = (article.get("title") or "").lower()
+                description = (article.get("description") or "").lower()
+                content = title + " " + description
+                source_name = article.get("source", {}).get("name", "Unknown")
+                sources_used.add(source_name)
+                
+                # Calculate sentiment
+                pos_count = sum(1 for word in positive_words if word in content)
+                neg_count = sum(1 for word in negative_words if word in content)
+                
+                if pos_count + neg_count > 0:
+                    score = pos_count / (pos_count + neg_count)
+                else:
+                    score = 0.5  # Neutral
+                
+                sentiment_scores.append(score)
+                
+                # Determine sentiment label
+                if score > 0.6:
+                    sent_label = "positive"
+                elif score < 0.4:
+                    sent_label = "negative"
+                else:
+                    sent_label = "neutral"
+                
+                headlines_with_sentiment.append({
+                    "title": article.get("title", ""),
+                    "source": source_name,
+                    "sentiment": sent_label,
+                    "score": round(score, 2),
+                    "url": article.get("url", ""),
+                    "publishedAt": article.get("publishedAt", "")
+                })
+            
+            # Calculate overall sentiment
+            overall = sum(sentiment_scores) / len(sentiment_scores) if sentiment_scores else 0.5
+            
+            if overall > 0.6:
+                label = "Pozitif"
+            elif overall < 0.4:
+                label = "Negatif"
+            else:
+                label = "Nötr"
+            
+            return {
+                "overall_sentiment": round(overall, 3),
+                "sentiment_label": label,
+                "sample_headlines": headlines_with_sentiment[:10],
+                "sources": list(sources_used),
+                "source_count": len(sources_used),
+                "total_articles": len(articles),
+                "analysis_time": timestamp
+            }
+            
+    except Exception as e:
+        logger.error(f"News fetch error: {e}")
+        return {
+            "overall_sentiment": 0.5,
+            "sentiment_label": "Hata",
+            "sample_headlines": [],
+            "sources": [],
+            "source_count": 0,
+            "analysis_time": timestamp,
+            "error": str(e)
+        }
+
+@api_router.get("/news/headlines")
+async def get_news_headlines():
+    """Get latest news headlines about Iran-Cyprus situation"""
+    if not NEWS_API_KEY:
+        raise HTTPException(status_code=400, detail="NewsAPI key not configured")
+    
+    try:
+        async with httpx.AsyncClient() as client:
+            # Multiple queries for comprehensive coverage
+            queries = [
+                "Iran military",
+                "Cyprus British bases",
+                "Middle East tension",
+                "Hormuz strait"
+            ]
+            
+            all_articles = []
+            sources_set = set()
+            
+            for query in queries:
+                response = await client.get(
+                    "https://newsapi.org/v2/everything",
+                    params={
+                        "q": query,
+                        "language": "en",
+                        "sortBy": "publishedAt",
+                        "pageSize": 10,
+                        "apiKey": NEWS_API_KEY
+                    },
+                    timeout=10
+                )
+                
+                data = response.json()
+                if data.get("status") == "ok":
+                    for article in data.get("articles", []):
+                        source = article.get("source", {}).get("name", "")
+                        sources_set.add(source)
+                        
+                        # Avoid duplicates
+                        if not any(a["title"] == article.get("title") for a in all_articles):
+                            all_articles.append({
+                                "title": article.get("title"),
+                                "description": article.get("description"),
+                                "source": source,
+                                "url": article.get("url"),
+                                "publishedAt": article.get("publishedAt"),
+                                "urlToImage": article.get("urlToImage")
+                            })
+            
+            # Sort by date
+            all_articles.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+            
+            return {
+                "articles": all_articles[:20],
+                "sources": list(sources_set),
+                "total_count": len(all_articles),
+                "timestamp": datetime.now(timezone.utc).isoformat()
+            }
+            
+    except Exception as e:
+        logger.error(f"News headlines error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/news/sources")
+async def get_news_sources():
+    """Get available news sources"""
     return {
-        "overall_sentiment": 0.5,
-        "sentiment_label": "Nötr",
-        "sample_headlines": [],
-        "source_count": 0,
-        "analysis_time": datetime.now(timezone.utc).isoformat()
+        "primary_sources": [
+            {"name": "Reuters", "type": "News Agency", "reliability": "High"},
+            {"name": "BBC News", "type": "Broadcaster", "reliability": "High"},
+            {"name": "Al Jazeera", "type": "Broadcaster", "reliability": "High"},
+            {"name": "Associated Press", "type": "News Agency", "reliability": "High"},
+            {"name": "The Guardian", "type": "Newspaper", "reliability": "High"},
+            {"name": "CNN", "type": "Broadcaster", "reliability": "Medium-High"},
+            {"name": "Bloomberg", "type": "Financial", "reliability": "High"},
+        ],
+        "api": "NewsAPI",
+        "coverage": "80,000+ sources worldwide"
     }
 
 def calculate_dynamic_scenario_probabilities(oil_price: float, vix: float, gold_change: float, defense_change: float) -> Dict[str, float]:
