@@ -1005,13 +1005,13 @@ async def fetch_news_sentiment():
         keywords = "(Iran OR İran) AND (Cyprus OR Kıbrıs OR military OR askeri OR operation OR operasyon OR Hormuz OR missile OR füze)"
         
         async with httpx.AsyncClient() as client:
-            # Fetch from NewsAPI - everything endpoint
+            # Fetch from NewsAPI - everything endpoint with better query
             response = await client.get(
                 "https://newsapi.org/v2/everything",
                 params={
-                    "q": "Iran OR Middle East military OR Hormuz OR Cyprus bases",
+                    "q": "(Iran military) OR (Iran intervention) OR (Middle East conflict) OR (Iran protest) OR (Hormuz strait) OR (Iran nuclear)",
                     "language": "en",
-                    "sortBy": "publishedAt",
+                    "sortBy": "relevancy",
                     "pageSize": 30,
                     "apiKey": NEWS_API_KEY
                 },
