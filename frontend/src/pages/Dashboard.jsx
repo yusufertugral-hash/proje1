@@ -30,6 +30,7 @@ import EconomicSimulator from "../components/EconomicSimulator";
 import ArticleSummary from "../components/ArticleSummary";
 import OperationSignals from "../components/OperationSignals";
 import { MacroIndicatorsPanel, AlertLevelPanel } from "../components/MacroIndicators";
+import AIAnalysisPanel from "../components/AIAnalysisPanel";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
