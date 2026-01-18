@@ -308,7 +308,11 @@ export default function Dashboard() {
                 </TabsTrigger>
                 <TabsTrigger value="article" className="data-[state=active]:bg-white" data-testid="tab-article">
                   <FileText className="w-4 h-4 mr-2" />
-                  Makale Özeti
+                  Makale
+                </TabsTrigger>
+                <TabsTrigger value="bbva" className="data-[state=active]:bg-white" data-testid="tab-bbva">
+                  <Globe className="w-4 h-4 mr-2" />
+                  BBVA Monitor
                 </TabsTrigger>
               </TabsList>
 
