@@ -29,6 +29,9 @@ ALPHA_VANTAGE_KEY = os.environ.get('ALPHA_VANTAGE_KEY', '')
 # Emergent LLM Key
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
 
+# NewsAPI Key
+NEWS_API_KEY = os.environ.get('NEWS_API_KEY', '')
+
 # Create the main app
 app = FastAPI(title="Geopolitical Crisis Dashboard API")
 
