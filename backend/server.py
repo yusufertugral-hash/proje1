@@ -112,6 +112,31 @@ class AlertLevel(BaseModel):
     triggered_conditions: List[str]
     recommendation: str
 
+class AIAnalysisRequest(BaseModel):
+    include_news: bool = True
+    custom_thresholds: Optional[Dict[str, float]] = None
+
+class AIAnalysisResult(BaseModel):
+    operation_score: int  # 0-100
+    confidence: float  # 0-1
+    risk_level: str
+    scenario_probabilities: Dict[str, float]
+    ai_interpretation: str
+    key_factors: List[str]
+    trend_analysis: str
+    early_warning: bool
+    warning_message: Optional[str]
+    news_sentiment: Optional[Dict[str, Any]]
+    timestamp: str
+
+class CustomThresholds(BaseModel):
+    oil_warning: float = 65
+    oil_danger: float = 80
+    oil_critical: float = 100
+    vix_warning: float = 18
+    vix_danger: float = 25
+    vix_critical: float = 35
+
 class ScenarioData(BaseModel):
     id: str
     name: str
