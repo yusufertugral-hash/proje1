@@ -26,6 +26,9 @@ db = client[os.environ['DB_NAME']]
 # Alpha Vantage API Key
 ALPHA_VANTAGE_KEY = os.environ.get('ALPHA_VANTAGE_KEY', '')
 
+# Emergent LLM Key
+EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
+
 # Create the main app
 app = FastAPI(title="Geopolitical Crisis Dashboard API")
 
