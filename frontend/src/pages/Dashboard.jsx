@@ -282,8 +282,12 @@ export default function Dashboard() {
             </section>
 
             {/* Main Content Tabs */}
-            <Tabs defaultValue="overview" className="space-y-6">
+            <Tabs defaultValue="ai" className="space-y-6">
               <TabsList className="bg-slate-100 p-1">
+                <TabsTrigger value="ai" className="data-[state=active]:bg-white" data-testid="tab-ai">
+                  <Brain className="w-4 h-4 mr-2" />
+                  AI Analiz
+                </TabsTrigger>
                 <TabsTrigger value="overview" className="data-[state=active]:bg-white" data-testid="tab-overview">
                   <Globe className="w-4 h-4 mr-2" />
                   Genel Bakış
@@ -305,6 +309,11 @@ export default function Dashboard() {
                   Makale Özeti
                 </TabsTrigger>
               </TabsList>
+
+              {/* AI Analysis Tab */}
+              <TabsContent value="ai" className="space-y-6">
+                <AIAnalysisPanel />
+              </TabsContent>
 
               {/* Overview Tab */}
               <TabsContent value="overview" className="space-y-6">
