@@ -1009,10 +1009,10 @@ async def fetch_news_sentiment():
             response = await client.get(
                 "https://newsapi.org/v2/everything",
                 params={
-                    "q": "Iran Cyprus military OR Iran Middle East conflict OR Iran Hormuz",
+                    "q": "Iran OR Middle East military OR Hormuz OR Cyprus bases",
                     "language": "en",
                     "sortBy": "publishedAt",
-                    "pageSize": 20,
+                    "pageSize": 30,
                     "apiKey": NEWS_API_KEY
                 },
                 timeout=15
